@@ -20,8 +20,8 @@ export class ProductsController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  create(@Body() createProductDto: CreateProductDto) {
-    const product = this.productsService.create(createProductDto);
+  async create(@Body() createProductDto: CreateProductDto) {
+    const product = await this.productsService.create(createProductDto);
     return {
       statusCode: HttpStatus.CREATED,
       message: 'Produk berhasil ditambahkan.',
@@ -30,8 +30,8 @@ export class ProductsController {
   }
 
   @Get()
-  findAll() {
-    const products = this.productsService.findAll();
+  async findAll() {
+    const products = await this.productsService.findAll();
     return {
       statusCode: HttpStatus.OK,
       message: 'Daftar produk berhasil diambil.',
@@ -40,8 +40,8 @@ export class ProductsController {
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number) {
-    const product = this.productsService.findOne(id);
+  async findOne(@Param('id', ParseIntPipe) id: number) {
+    const product = await this.productsService.findOne(id);
     return {
       statusCode: HttpStatus.OK,
       message: 'Detail produk berhasil diambil.',
@@ -50,11 +50,11 @@ export class ProductsController {
   }
 
   @Patch(':id')
-  update(
+  async update(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateProductDto: UpdateProductDto,
   ) {
-    const product = this.productsService.update(id, updateProductDto);
+    const product = await this.productsService.update(id, updateProductDto);
     return {
       statusCode: HttpStatus.OK,
       message: 'Produk berhasil diperbarui.',
@@ -63,8 +63,8 @@ export class ProductsController {
   }
 
   @Delete(':id')
-  remove(@Param('id', ParseIntPipe) id: number) {
-    const product = this.productsService.remove(id);
+  async remove(@Param('id', ParseIntPipe) id: number) {
+    const product = await this.productsService.remove(id);
     return {
       statusCode: HttpStatus.OK,
       message: 'Produk berhasil dihapus.',
