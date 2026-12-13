@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext.jsx';
+import { ScrollReveal } from '../../components/common/ScrollReveal.jsx';
 import {
   MapPin,
   Clock,
@@ -163,102 +164,100 @@ export const OrderPage = () => {
   };
 
   return (
-    <div className="space-y-10 pb-20">
-      {/* 1. HERO HEADER */}
-      <section className="relative py-12 bg-[#123F2E] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
-          <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-[#78B98B] border border-white/15">
-            Sistem Pemesanan Mandiri (Pickup Only)
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+    <div className="bg-white pb-20 overflow-x-hidden">
+      {/* 1. PAGE HEADER */}
+      <section className="bg-[#F3F5F4] border-b border-[#D8DFDC] py-12 lg:py-14">
+        <ScrollReveal direction="up" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+          <div className="w-10 h-0.5 bg-[#C58B2B]" />
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0E342D]">
             Formulir Pemesanan Ikan Lele
           </h1>
-          <p className="text-sm sm:text-base text-neutral-200 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[#52605C] max-w-2xl leading-relaxed">
             Pesan ikan lele segar siap panen langsung dari kolam LeleQu. Seluruh pesanan disiapkan
-            segar untuk diambil langsung di fasilitas budidaya kami.
+            segar untuk diambil langsung di fasilitas budidaya kami (Pickup Only).
           </p>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 2. WIDE HORIZONTAL FORM CONTAINER */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl border border-neutral-200 shadow-sm overflow-hidden">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <ScrollReveal direction="up" delay={0.06} className="bg-white rounded-lg border border-[#D8DFDC] overflow-hidden">
           {createdOrder ? (
             /* Confirmation Screen */
-            <div className="p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-              <div className="md:col-span-6 space-y-4">
+            <div className="p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+              <div className="md:col-span-6 space-y-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-7 h-7" />
+                  <div className="w-11 h-11 rounded-lg bg-[#EBF2F0] text-[#1B5E50] flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-6 h-6" />
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">
+                    <span className="text-xs font-semibold text-[#1B5E50]">
                       Pesanan Berhasil Disimpan
                     </span>
-                    <h3 className="text-xl font-extrabold text-[#202923]">
-                      Kode: <span className="text-[#1B6044] font-mono">{createdOrder.order_number}</span>
+                    <h3 className="text-xl font-bold text-[#0E342D] tabular-nums">
+                      Kode: {createdOrder.order_number}
                     </h3>
                   </div>
                 </div>
 
-                <div className="bg-[#F8FAF6] p-4 rounded-2xl border border-neutral-200 text-xs space-y-2.5">
+                <div className="bg-[#F3F5F4] p-4 rounded-lg border border-[#D8DFDC] text-xs space-y-2.5">
                   <div className="flex justify-between">
-                    <span className="text-neutral-500">Pemesan:</span>
-                    <span className="font-bold text-[#202923]">{createdOrder.customer_name}</span>
+                    <span className="text-[#52605C]">Pemesan</span>
+                    <span className="font-semibold text-[#18201E]">{createdOrder.customer_name}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-neutral-500">Nomor WhatsApp:</span>
-                    <span className="font-mono font-medium text-[#202923]">{createdOrder.customer_phone}</span>
+                    <span className="text-[#52605C]">Nomor WhatsApp</span>
+                    <span className="font-medium text-[#18201E] tabular-nums">{createdOrder.customer_phone}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-neutral-500">Jadwal Pengambilan:</span>
-                    <span className="font-bold text-[#123F2E]">
-                      {createdOrder.pickup_date} · {createdOrder.pickup_time}
+                    <span className="text-[#52605C]">Jadwal Pengambilan</span>
+                    <span className="font-semibold text-[#0E342D] tabular-nums">
+                      {createdOrder.pickup_date} ({createdOrder.pickup_time})
                     </span>
                   </div>
                   {createdOrder.notes && (
-                    <div className="pt-1.5 border-t border-neutral-200 text-[11px] text-neutral-600">
-                      <span className="text-neutral-500 block">Catatan Petugas:</span>
+                    <div className="pt-2 border-t border-[#D8DFDC] text-xs text-[#52605C]">
+                      <span className="block font-medium text-[#18201E]">Catatan Petugas:</span>
                       <span className="italic">"{createdOrder.notes}"</span>
                     </div>
                   )}
                 </div>
 
-                <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-                  <p>
+                <div className="p-3.5 bg-[#FBF5E6] rounded-r-lg border-l-4 border-[#C58B2B] text-xs text-[#926411] flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 text-[#C58B2B] shrink-0 mt-0.5" />
+                  <p className="leading-relaxed">
                     Ikan dipuasakan dalam air mengalir agar bebas bau lumpur dan dipersiapkan hidup saat jam penjemputan di kolam.
                   </p>
                 </div>
               </div>
 
-              <div className="md:col-span-6 bg-[#F8FAF6] p-6 rounded-2xl border border-neutral-200 space-y-5">
-                <div className="border-b border-neutral-200 pb-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#6B786F] block">
+              <div className="md:col-span-6 bg-[#F3F5F4] p-6 rounded-lg border border-[#D8DFDC] space-y-5">
+                <div className="border-b border-[#D8DFDC] pb-3.5">
+                  <span className="text-xs font-semibold text-[#52605C] block">
                     Ringkasan Komoditas
                   </span>
-                  <h4 className="text-base font-bold text-[#202923] mt-1">
+                  <h4 className="text-base font-bold text-[#18201E] mt-1">
                     {createdOrder.product_name}
                   </h4>
-                  <div className="flex items-center justify-between text-xs text-neutral-600 mt-1">
-                    <span>Ukuran: <strong>{createdOrder.product_grade}</strong></span>
-                    <span className="font-mono font-bold text-[#123F2E]">{createdOrder.quantity_kg} kg</span>
+                  <div className="flex items-center justify-between text-xs text-[#52605C] mt-1.5">
+                    <span>Ukuran: <strong className="text-[#18201E]">{createdOrder.product_grade}</strong></span>
+                    <span className="font-bold text-[#0E342D] tabular-nums">{createdOrder.quantity_kg} kg</span>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between text-sm">
-                  <span className="font-bold text-[#202923]">Total Pembayaran:</span>
-                  <span className="text-xl font-extrabold text-[#123F2E] font-mono tabular-nums">
+                  <span className="font-semibold text-[#18201E]">Total Pembayaran</span>
+                  <span className="text-xl font-extrabold text-[#0E342D] tabular-nums">
                     {formatRupiah(createdOrder.total_price)}
                   </span>
                 </div>
 
-                <div className="p-3 rounded-xl bg-white border border-neutral-200 text-xs space-y-1">
-                  <span className="font-bold text-[#123F2E] flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-[#1B6044]" />
-                    Lokasi Pengambilan di Kolam:
+                <div className="p-3.5 rounded-lg bg-white border border-[#D8DFDC] text-xs space-y-1">
+                  <span className="font-semibold text-[#0E342D] flex items-center gap-1.5">
+                    <MapPin className="w-4 h-4 text-[#1B5E50]" />
+                    Lokasi Pengambilan di Kolam
                   </span>
-                  <p className="text-neutral-600 leading-relaxed pl-5">
+                  <p className="text-[#52605C] leading-relaxed pl-5">
                     {createdOrder.pickup_location}
                   </p>
                 </div>
@@ -268,7 +267,7 @@ export const OrderPage = () => {
                     href={getWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3 px-4 rounded-xl bg-[#1B6044] hover:bg-[#123F2E] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-colors text-center"
+                    className="w-full py-3 px-4 rounded-lg bg-[#1B5E50] hover:bg-[#0E342D] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors text-center"
                   >
                     <Phone className="w-4 h-4" />
                     <span>Konfirmasi via WhatsApp Sekarang</span>
@@ -277,7 +276,7 @@ export const OrderPage = () => {
 
                   <button
                     onClick={() => setCreatedOrder(null)}
-                    className="w-full py-2.5 px-4 rounded-xl border border-neutral-300 text-neutral-700 text-xs font-semibold hover:bg-white transition-colors"
+                    className="w-full py-2.5 px-4 rounded-lg border border-[#D8DFDC] bg-white text-[#18201E] text-xs font-semibold hover:bg-[#F3F5F4] transition-colors"
                   >
                     Buat Pesanan Baru
                   </button>
@@ -288,17 +287,17 @@ export const OrderPage = () => {
             /* Input Form */
             <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 lg:grid-cols-12">
               {/* Left Column: Form Fields */}
-              <div className="lg:col-span-7 p-6 sm:p-8 space-y-5 border-b lg:border-b-0 lg:border-r border-neutral-100">
+              <div className="lg:col-span-7 p-6 sm:p-8 space-y-6 border-b lg:border-b-0 lg:border-r border-[#D8DFDC]">
                 {/* 1. Produk & Volume */}
-                <div className="space-y-2.5">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1B6044]">
-                    <Scale className="w-4 h-4" />
-                    <span>1. Pilihan Produk & Jumlah</span>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#0E342D]">
+                    <Scale className="w-4 h-4 text-[#C58B2B]" />
+                    <span><span className="text-[#926411]">1.</span> Pilihan Produk & Jumlah</span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
                     <div className="sm:col-span-8">
-                      <label htmlFor="productSelect" className="block text-xs font-medium text-[#6B786F] mb-1">
+                      <label htmlFor="productSelect" className="block text-xs font-medium text-[#52605C] mb-1.5">
                         Pilihan Produk Ikan Lele <span className="text-red-500">*</span>
                       </label>
                       <select
@@ -309,10 +308,10 @@ export const OrderPage = () => {
                           if (errors.product) setErrors((prev) => ({ ...prev, product: null }));
                         }}
                         onBlur={() => handleBlur('product')}
-                        className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-[#202923] font-medium focus:outline-none bg-white transition-colors ${
+                        className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#18201E] font-medium focus:outline-none bg-white transition-colors ${
                           errors.product && touched.product
                             ? 'border-red-400 bg-red-50/20 focus:border-red-500'
-                            : 'border-neutral-300 focus:border-[#1B6044]'
+                            : 'border-[#D8DFDC] focus:border-[#1B5E50]'
                         }`}
                         aria-invalid={Boolean(errors.product && touched.product)}
                       >
@@ -323,7 +322,7 @@ export const OrderPage = () => {
                         ))}
                       </select>
                       {errors.product && touched.product && (
-                        <p className="text-red-600 text-[11px] flex items-center gap-1 mt-1 font-medium">
+                        <p className="text-red-600 text-xs flex items-center gap-1 mt-1 font-medium">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{errors.product}</span>
                         </p>
@@ -331,7 +330,7 @@ export const OrderPage = () => {
                     </div>
 
                     <div className="sm:col-span-4">
-                      <label htmlFor="quantityInput" className="block text-xs font-medium text-[#6B786F] mb-1">
+                      <label htmlFor="quantityInput" className="block text-xs font-medium text-[#52605C] mb-1.5">
                         Kuantitas (Kg) <span className="text-red-500">*</span>
                       </label>
                       <div className="relative">
@@ -346,19 +345,19 @@ export const OrderPage = () => {
                             if (errors.quantity) setErrors((prev) => ({ ...prev, quantity: null }));
                           }}
                           onBlur={() => handleBlur('quantity')}
-                          className={`w-full pl-3.5 pr-10 py-2.5 rounded-xl border text-xs font-bold font-mono text-[#202923] focus:outline-none transition-colors ${
+                          className={`w-full pl-3.5 pr-10 py-2.5 rounded-lg border text-sm font-bold tabular-nums text-[#18201E] focus:outline-none transition-colors ${
                             errors.quantity && touched.quantity
                               ? 'border-red-400 bg-red-50/20 focus:border-red-500'
-                              : 'border-neutral-300 focus:border-[#1B6044]'
+                              : 'border-[#D8DFDC] focus:border-[#1B5E50]'
                           }`}
                           aria-invalid={Boolean(errors.quantity && touched.quantity)}
                         />
-                        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-neutral-400 pointer-events-none">
-                          KG
+                        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#52605C] pointer-events-none">
+                          kg
                         </span>
                       </div>
                       {errors.quantity && touched.quantity && (
-                        <p className="text-red-600 text-[11px] flex items-center gap-1 mt-1 font-medium">
+                        <p className="text-red-600 text-xs flex items-center gap-1 mt-1 font-medium">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{errors.quantity}</span>
                         </p>
@@ -367,8 +366,8 @@ export const OrderPage = () => {
                   </div>
 
                   {/* Pilihan Cepat */}
-                  <div className="flex items-center gap-1.5 pt-1">
-                    <span className="text-[11px] text-[#6B786F]">Pilihan cepat:</span>
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                    <span className="text-xs text-[#52605C] mr-1">Pilihan cepat:</span>
                     {[5, 10, 20, 25, 50].map((kg) => (
                       <button
                         key={kg}
@@ -377,10 +376,10 @@ export const OrderPage = () => {
                           setQuantityKg(kg);
                           if (errors.quantity) setErrors((prev) => ({ ...prev, quantity: null }));
                         }}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${
+                        className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                           Number(quantityKg) === kg
-                            ? 'bg-[#123F2E] text-white shadow-2xs'
-                            : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
+                            ? 'bg-[#0E342D] text-white'
+                            : 'bg-[#F3F5F4] text-[#52605C] hover:text-[#0E342D] border border-[#D8DFDC]'
                         }`}
                       >
                         {kg} kg
@@ -390,15 +389,15 @@ export const OrderPage = () => {
                 </div>
 
                 {/* 2. Data Pemesan */}
-                <div className="space-y-2.5 pt-4 border-t border-neutral-100">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1B6044]">
-                    <Phone className="w-4 h-4" />
-                    <span>2. Data Pemesan</span>
+                <div className="space-y-3 pt-5 border-t border-[#D8DFDC]">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#0E342D]">
+                    <Phone className="w-4 h-4 text-[#C58B2B]" />
+                    <span><span className="text-[#926411]">2.</span> Data Pemesan</span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label htmlFor="customerNameInput" className="block text-xs font-medium text-[#6B786F] mb-1">
+                      <label htmlFor="customerNameInput" className="block text-xs font-medium text-[#52605C] mb-1.5">
                         Nama Lengkap Pemesan <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -411,15 +410,15 @@ export const OrderPage = () => {
                           if (errors.customerName) setErrors((prev) => ({ ...prev, customerName: null }));
                         }}
                         onBlur={() => handleBlur('customerName')}
-                        className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-[#202923] focus:outline-none transition-colors ${
+                        className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#18201E] focus:outline-none transition-colors ${
                           errors.customerName && touched.customerName
                             ? 'border-red-400 bg-red-50/20 focus:border-red-500'
-                            : 'border-neutral-300 focus:border-[#1B6044]'
+                            : 'border-[#D8DFDC] focus:border-[#1B5E50]'
                         }`}
                         aria-invalid={Boolean(errors.customerName && touched.customerName)}
                       />
                       {errors.customerName && touched.customerName && (
-                        <p className="text-red-600 text-[11px] flex items-center gap-1 mt-1 font-medium">
+                        <p className="text-red-600 text-xs flex items-center gap-1 mt-1 font-medium">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{errors.customerName}</span>
                         </p>
@@ -427,7 +426,7 @@ export const OrderPage = () => {
                     </div>
 
                     <div>
-                      <label htmlFor="customerPhoneInput" className="block text-xs font-medium text-[#6B786F] mb-1">
+                      <label htmlFor="customerPhoneInput" className="block text-xs font-medium text-[#52605C] mb-1.5">
                         Nomor WhatsApp Aktif <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -440,15 +439,15 @@ export const OrderPage = () => {
                           if (errors.customerPhone) setErrors((prev) => ({ ...prev, customerPhone: null }));
                         }}
                         onBlur={() => handleBlur('customerPhone')}
-                        className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-[#202923] focus:outline-none font-mono transition-colors ${
+                        className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#18201E] focus:outline-none tabular-nums transition-colors ${
                           errors.customerPhone && touched.customerPhone
                             ? 'border-red-400 bg-red-50/20 focus:border-red-500'
-                            : 'border-neutral-300 focus:border-[#1B6044]'
+                            : 'border-[#D8DFDC] focus:border-[#1B5E50]'
                         }`}
                         aria-invalid={Boolean(errors.customerPhone && touched.customerPhone)}
                       />
                       {errors.customerPhone && touched.customerPhone && (
-                        <p className="text-red-600 text-[11px] flex items-center gap-1 mt-1 font-medium">
+                        <p className="text-red-600 text-xs flex items-center gap-1 mt-1 font-medium">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{errors.customerPhone}</span>
                         </p>
@@ -458,15 +457,15 @@ export const OrderPage = () => {
                 </div>
 
                 {/* 3. Jadwal Pengambilan */}
-                <div className="space-y-2.5 pt-4 border-t border-neutral-100">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1B6044]">
-                    <Clock className="w-4 h-4" />
-                    <span>3. Jadwal Pengambilan di Kolam</span>
+                <div className="space-y-3 pt-5 border-t border-[#D8DFDC]">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#0E342D]">
+                    <Clock className="w-4 h-4 text-[#C58B2B]" />
+                    <span><span className="text-[#926411]">3.</span> Jadwal Pengambilan di Kolam</span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label htmlFor="pickupDateInput" className="block text-xs font-medium text-[#6B786F] mb-1">
+                      <label htmlFor="pickupDateInput" className="block text-xs font-medium text-[#52605C] mb-1.5">
                         Tanggal Pengambilan <span className="text-red-500">*</span>
                       </label>
                       <div className="relative">
@@ -480,16 +479,16 @@ export const OrderPage = () => {
                             if (errors.pickupDate) setErrors((prev) => ({ ...prev, pickupDate: null }));
                           }}
                           onBlur={() => handleBlur('pickupDate')}
-                          className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-[#202923] focus:outline-none bg-white transition-colors ${
+                          className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#18201E] focus:outline-none bg-white transition-colors ${
                             errors.pickupDate && touched.pickupDate
                               ? 'border-red-400 bg-red-50/20 focus:border-red-500'
-                              : 'border-neutral-300 focus:border-[#1B6044]'
+                              : 'border-[#D8DFDC] focus:border-[#1B5E50]'
                           }`}
                           aria-invalid={Boolean(errors.pickupDate && touched.pickupDate)}
                         />
                       </div>
                       {errors.pickupDate && touched.pickupDate && (
-                        <p className="text-red-600 text-[11px] flex items-center gap-1 mt-1 font-medium">
+                        <p className="text-red-600 text-xs flex items-center gap-1 mt-1 font-medium">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{errors.pickupDate}</span>
                         </p>
@@ -497,7 +496,7 @@ export const OrderPage = () => {
                     </div>
 
                     <div>
-                      <label htmlFor="pickupTimeSelect" className="block text-xs font-medium text-[#6B786F] mb-1">
+                      <label htmlFor="pickupTimeSelect" className="block text-xs font-medium text-[#52605C] mb-1.5">
                         Jam Pengambilan <span className="text-red-500">*</span>
                       </label>
                       <select
@@ -508,10 +507,10 @@ export const OrderPage = () => {
                           if (errors.pickupTime) setErrors((prev) => ({ ...prev, pickupTime: null }));
                         }}
                         onBlur={() => handleBlur('pickupTime')}
-                        className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-[#202923] focus:outline-none bg-white transition-colors ${
+                        className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#18201E] focus:outline-none bg-white transition-colors ${
                           errors.pickupTime && touched.pickupTime
                             ? 'border-red-400 bg-red-50/20 focus:border-red-500'
-                            : 'border-neutral-300 focus:border-[#1B6044]'
+                            : 'border-[#D8DFDC] focus:border-[#1B5E50]'
                         }`}
                         aria-invalid={Boolean(errors.pickupTime && touched.pickupTime)}
                       >
@@ -524,7 +523,7 @@ export const OrderPage = () => {
                         <option value="17:00 WIB">Sore: 17:00 WIB</option>
                       </select>
                       {errors.pickupTime && touched.pickupTime && (
-                        <p className="text-red-600 text-[11px] flex items-center gap-1 mt-1 font-medium">
+                        <p className="text-red-600 text-xs flex items-center gap-1 mt-1 font-medium">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{errors.pickupTime}</span>
                         </p>
@@ -534,8 +533,8 @@ export const OrderPage = () => {
                 </div>
 
                 {/* 4. Catatan Opsional */}
-                <div className="pt-3 border-t border-neutral-100">
-                  <label htmlFor="notesInput" className="block text-xs font-medium text-[#6B786F] mb-1">
+                <div className="pt-5 border-t border-[#D8DFDC]">
+                  <label htmlFor="notesInput" className="block text-xs font-medium text-[#52605C] mb-1.5">
                     Catatan Tambahan untuk Petugas Kolam (Opsional)
                   </label>
                   <input
@@ -544,17 +543,17 @@ export const OrderPage = () => {
                     placeholder="Contoh: Disiangi bersih / minta lele yang lincah siap olah..."
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-xs text-[#202923] focus:border-[#1B6044] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#D8DFDC] text-sm text-[#18201E] focus:border-[#1B5E50] focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Right Column: Preview, Location, Summary, and Submit */}
-              <div className="lg:col-span-5 p-6 sm:p-8 bg-[#F8FAF6]/80 flex flex-col justify-between space-y-5">
+              <div className="lg:col-span-5 p-6 sm:p-8 bg-[#F3F5F4] flex flex-col justify-between space-y-5">
                 <div className="space-y-4">
                   {/* Product Snapshot */}
-                  <div className="bg-white p-3.5 rounded-2xl border border-neutral-200 flex items-center gap-3">
-                    <div className="w-16 h-16 rounded-xl overflow-hidden bg-neutral-100 shrink-0">
+                  <div className="bg-white p-3.5 rounded-lg border border-[#D8DFDC] flex items-center gap-3.5">
+                    <div className="w-16 h-16 rounded-md overflow-hidden bg-[#F3F5F4] border border-[#D8DFDC] shrink-0">
                       <img
                         src={currentProduct?.image_url}
                         alt={currentProduct?.name || 'Ikan lele'}
@@ -566,52 +565,49 @@ export const OrderPage = () => {
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className="text-[10px] font-bold text-[#1B6044] bg-[#E8F3E9] px-2 py-0.5 rounded">
+                      <span className="inline-block text-[11px] font-semibold text-[#926411] bg-[#FBF5E6] border border-[#C58B2B]/30 px-2 py-0.5 rounded">
                         Ukuran: {currentProduct?.grade}
                       </span>
-                      <h5 className="text-xs font-bold text-[#202923] truncate mt-1">
+                      <h5 className="text-sm font-bold text-[#18201E] truncate mt-1">
                         {currentProduct?.name}
                       </h5>
-                      <span className="text-xs font-mono font-bold text-[#123F2E]">
+                      <span className="text-xs font-bold text-[#0E342D] tabular-nums">
                         {formatRupiah(pricePerKg)} / kg
                       </span>
                     </div>
                   </div>
 
                   {/* Pickup Location Info */}
-                  <div className="p-3.5 rounded-2xl bg-white border border-neutral-200 text-xs space-y-1">
-                    <span className="font-bold text-[#123F2E] flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-[#1B6044]" />
-                      Titik Pengambilan di Lokasi Usaha:
+                  <div className="p-4 rounded-r-lg bg-[#FBF5E6] border border-[#C58B2B]/30 border-l-4 border-l-[#C58B2B] text-xs space-y-1.5">
+                    <span className="font-bold text-[#926411] flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-[#C58B2B] shrink-0" />
+                      Titik Pengambilan (Pickup Only)
                     </span>
-                    <p className="text-[11px] text-neutral-600 leading-relaxed pl-5">
+                    <p className="text-[#926411]/90 leading-relaxed pl-5">
                       {settings.pickup_address}
-                    </p>
-                    <p className="text-[10px] text-amber-800 bg-amber-50 px-2 py-1 rounded mt-1.5 font-medium">
-                      * Seluruh pesanan menggunakan sistem pickup only / ambil di lokasi kolam.
                     </p>
                   </div>
 
                   {/* Price Breakdown */}
-                  <div className="p-4 rounded-2xl bg-white border border-neutral-200 space-y-2.5">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B786F] block">
+                  <div className="p-4 rounded-lg bg-white border border-[#D8DFDC] space-y-2.5">
+                    <span className="text-xs font-bold text-[#0E342D] block">
                       Ringkasan Biaya Pesanan
                     </span>
-                    <div className="flex items-center justify-between text-xs text-neutral-600">
-                      <span>Harga Satuan:</span>
-                      <span className="font-mono font-medium">{formatRupiah(pricePerKg)} / kg</span>
+                    <div className="flex items-center justify-between text-xs text-[#52605C]">
+                      <span>Harga Satuan</span>
+                      <span className="font-medium text-[#18201E] tabular-nums">{formatRupiah(pricePerKg)} / kg</span>
                     </div>
-                    <div className="flex items-center justify-between text-xs text-neutral-600">
-                      <span>Kuantitas Pesanan:</span>
-                      <span className="font-mono font-bold text-[#123F2E]">{Number(quantityKg) || 0} kg</span>
+                    <div className="flex items-center justify-between text-xs text-[#52605C]">
+                      <span>Kuantitas Pesanan</span>
+                      <span className="font-semibold text-[#0E342D] tabular-nums">{Number(quantityKg) || 0} kg</span>
                     </div>
-                    <div className="flex items-center justify-between text-xs text-neutral-600">
-                      <span>Layanan Pengiriman:</span>
-                      <span className="font-bold text-[#1B6044]">Rp 0 (Ambil di Kolam)</span>
+                    <div className="flex items-center justify-between text-xs text-[#52605C]">
+                      <span>Biaya Pengambilan</span>
+                      <span className="font-semibold text-[#1B5E50]">Rp 0 (Ambil di Kolam)</span>
                     </div>
-                    <div className="pt-2 border-t border-neutral-200 flex items-center justify-between">
-                      <span className="text-xs font-bold text-[#202923]">Estimasi Total:</span>
-                      <span className="text-lg font-extrabold text-[#123F2E] font-mono tabular-nums">
+                    <div className="pt-2.5 border-t border-[#D8DFDC] flex items-center justify-between">
+                      <span className="text-xs font-bold text-[#18201E]">Estimasi Total</span>
+                      <span className="text-lg font-extrabold text-[#0E342D] tabular-nums">
                         {formatRupiah(subtotal)}
                       </span>
                     </div>
@@ -619,24 +615,24 @@ export const OrderPage = () => {
                 </div>
 
                 {/* Submit Button */}
-                <div className="space-y-2 pt-2">
+                <div className="space-y-2.5 pt-2">
                   <button
                     type="submit"
-                    className="w-full py-3.5 px-4 rounded-xl bg-[#1B6044] hover:bg-[#123F2E] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99] cursor-pointer"
+                    className="w-full py-3 px-4 rounded-lg bg-[#1B5E50] hover:bg-[#0E342D] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <ShoppingBag className="w-4 h-4" />
                     <span>Kirim Pesanan Sekarang</span>
                   </button>
 
-                  <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#6B786F] pt-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#1B6044]" />
+                  <div className="flex items-center justify-center gap-1.5 text-xs text-[#52605C]">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#1B5E50]" />
                     <span>Diteruskan langsung ke sistem operasional LeleQu</span>
                   </div>
                 </div>
               </div>
             </form>
           )}
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

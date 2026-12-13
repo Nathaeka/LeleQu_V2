@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from '../components/layout/Navbar.jsx';
 import { Footer } from '../components/layout/Footer.jsx';
@@ -15,10 +15,18 @@ export const PublicLayout = () => {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAF6] text-[#202923]">
+    <div className="min-h-screen flex flex-col bg-white text-[#18201E]">
       <Navbar />
       <main className="flex-1">
-        <Outlet />
+        <Suspense
+          fallback={
+            <div className="min-h-[50vh] flex items-center justify-center text-sm text-[#52605C]">
+              Memuat halaman...
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <ProductDetailModal />

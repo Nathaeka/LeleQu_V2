@@ -1,5 +1,6 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext.jsx';
+import { ScrollReveal } from '../../components/common/ScrollReveal.jsx';
 import {
   MapPin,
   Phone,
@@ -15,60 +16,55 @@ export const ContactPage = () => {
   const { settings } = useApp();
 
   return (
-    <div className="space-y-12 pb-20">
-      {/* 1. HERO HEADER */}
-      <section className="relative py-14 bg-[#123F2E] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
-          <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-[#78B98B] border border-white/15">
-            Layanan Pelanggan & Informasi
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+    <div className="bg-white pb-20 overflow-x-hidden">
+      {/* 1. PAGE HEADER */}
+      <section className="bg-[#F3F5F4] border-b border-[#D8DFDC] py-12 lg:py-14">
+        <ScrollReveal direction="up" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+          <div className="w-10 h-0.5 bg-[#C58B2B]" />
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0E342D]">
             Hubungi Kantor & Kolam LeleQu
           </h1>
-          <p className="text-sm sm:text-base text-neutral-200 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[#52605C] max-w-2xl leading-relaxed">
             Punya pertanyaan mengenai ketersediaan lele segar, jadwal panen, atau konfirmasi
-            jadwal pengambilan (pickup) langsung di kolam? Tim LeleQu siap melayani Anda melalui WhatsApp resmi.
+            jadwal pengambilan (pickup) langsung di kolam? Tim LeleQu siap melayani melalui WhatsApp resmi.
           </p>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 2. MAIN CONTACT SECTION */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Direct WhatsApp Contact Card */}
-          <div className="md:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-neutral-200 shadow-xs space-y-6">
+          <ScrollReveal direction="left" className="lg:col-span-7 bg-white rounded-lg p-6 sm:p-8 border border-[#D8DFDC] space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#1B6044] bg-[#E8F3E9] px-2.5 py-1 rounded-lg inline-block">
-                Komunikasi Cepat & Langsung
-              </span>
-              <h2 className="text-2xl font-bold text-[#202923]">
+              <h2 className="text-2xl font-bold text-[#0E342D] tracking-tight">
                 Layanan Pelanggan via WhatsApp
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B786F] leading-relaxed">
+              <p className="text-sm text-[#52605C] leading-relaxed">
                 Untuk menjaga respons yang cepat dan langsung terhubung dengan pengelola kolam,
-                seluruh komunikasi dan pertanyaan dilakukan langsung melalui WhatsApp resmi LeleQu.
+                seluruh komunikasi dan pertanyaan dilakukan melalui WhatsApp resmi LeleQu.
               </p>
             </div>
 
-            {/* Big WhatsApp CTA Card */}
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-[#E8F3E9] to-[#F8FAF6] border border-[#78B98B]/40 space-y-4">
+            {/* WhatsApp CTA Block */}
+            <div className="p-6 rounded-lg bg-[#F3F5F4] border border-[#D8DFDC] space-y-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-[#1B6044] text-white flex items-center justify-center shadow-sm shrink-0">
-                  <MessageCircle className="w-6 h-6" />
+                <div className="w-11 h-11 rounded-lg bg-[#0E342D] text-white flex items-center justify-center shrink-0">
+                  <MessageCircle className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs text-[#1B6044] font-bold block uppercase tracking-wider">
+                  <span className="text-xs text-[#52605C] font-medium block">
                     Nomor WhatsApp Resmi
                   </span>
-                  <span className="text-lg sm:text-xl font-bold text-[#123F2E] font-mono">
+                  <span className="text-lg sm:text-xl font-bold text-[#0E342D] tabular-nums">
                     {settings.phone_display}
                   </span>
                 </div>
               </div>
 
-              <p className="text-xs text-neutral-600 leading-relaxed">
+              <p className="text-xs text-[#52605C] leading-relaxed">
                 Klik tombol di bawah ini untuk memulai obrolan langsung di aplikasi WhatsApp Anda.
-                Pesan akan langsung terhubung dengan admin dan petugas operasional kami.
+                Pesan akan terhubung dengan admin dan petugas operasional kolam.
               </p>
 
               <a
@@ -77,7 +73,7 @@ export const ContactPage = () => {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 px-6 rounded-xl bg-[#1B6044] hover:bg-[#123F2E] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99] text-center"
+                className="w-full py-3 px-5 rounded-lg bg-[#1B5E50] hover:bg-[#0E342D] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors text-center"
               >
                 <Phone className="w-4 h-4" />
                 <span>Hubungi via WhatsApp</span>
@@ -85,75 +81,73 @@ export const ContactPage = () => {
               </a>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#6B786F]">
-              <div className="flex items-center gap-2 p-3 rounded-xl bg-[#F8FAF6] border border-neutral-100">
-                <ShieldCheck className="w-4 h-4 text-[#1B6044] shrink-0" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#52605C]">
+              <div className="flex items-center gap-2 p-3 rounded-lg bg-[#F3F5F4] border border-[#D8DFDC]">
+                <ShieldCheck className="w-4 h-4 text-[#1B5E50] shrink-0" />
                 <span>Respon cepat di jam kerja operasional</span>
               </div>
-              <div className="flex items-center gap-2 p-3 rounded-xl bg-[#F8FAF6] border border-neutral-100">
-                <Clock className="w-4 h-4 text-[#1B6044] shrink-0" />
+              <div className="flex items-center gap-2 p-3 rounded-lg bg-[#F3F5F4] border border-[#D8DFDC]">
+                <Clock className="w-4 h-4 text-[#C58B2B] shrink-0" />
                 <span>Pelayanan 06:00 – 18:00 WIB</span>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: Office & Farm Info */}
-          <div className="md:col-span-5 space-y-6">
-            <div className="bg-white rounded-3xl p-6 border border-neutral-200 shadow-xs space-y-5">
-              <h3 className="text-base font-bold text-[#202923] flex items-center gap-2">
-                <Building className="w-4 h-4 text-[#1B6044]" />
+          <ScrollReveal direction="right" delay={0.08} className="lg:col-span-5 space-y-6">
+            <div className="bg-white rounded-lg p-6 border border-[#D8DFDC] space-y-5">
+              <h3 className="text-base font-bold text-[#0E342D] flex items-center gap-2">
+                <Building className="w-4 h-4 text-[#1B5E50]" />
                 <span>Lokasi & Operasional</span>
               </h3>
 
-              <div className="space-y-4 text-xs">
+              <div className="space-y-3.5 text-xs">
                 {/* Alamat Kolam & Penimbangan */}
-                <div className="space-y-1 p-3.5 rounded-xl bg-[#F8FAF6] border border-neutral-100">
-                  <span className="font-bold text-[#123F2E] flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#1B6044]" />
-                    Titik Pengambilan / Penimbangan:
+                <div className="space-y-1 p-3.5 rounded-r-lg bg-[#FBF5E6] border border-[#C58B2B]/30 border-l-4 border-l-[#C58B2B]">
+                  <span className="font-bold text-[#926411] flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#C58B2B]" />
+                    Titik Pengambilan / Penimbangan (Pickup Only)
                   </span>
-                  <p className="text-neutral-600 leading-relaxed pl-5">
+                  <p className="text-[#926411]/90 leading-relaxed pl-5">
                     {settings.pickup_address}
                   </p>
                 </div>
 
                 {/* Email Resmi */}
-                <div className="space-y-1 p-3.5 rounded-xl bg-[#F8FAF6] border border-neutral-100">
-                  <span className="font-bold text-[#123F2E] flex items-center gap-1.5">
-                    <Mail className="w-3.5 h-3.5 text-[#1B6044]" />
-                    Email Resmi:
+                <div className="space-y-1 p-3.5 rounded-lg bg-[#F3F5F4] border border-[#D8DFDC]">
+                  <span className="font-semibold text-[#0E342D] flex items-center gap-1.5">
+                    <Mail className="w-3.5 h-3.5 text-[#1B5E50]" />
+                    Email Resmi
                   </span>
-                  <p className="text-neutral-600 pl-5">
+                  <p className="text-[#52605C] pl-5">
                     {settings.email}
                   </p>
                 </div>
 
                 {/* Jam Operasional */}
-                <div className="space-y-1 p-3.5 rounded-xl bg-[#F8FAF6] border border-neutral-100">
-                  <span className="font-bold text-[#123F2E] flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#1B6044]" />
-                    Jadwal Operasional Kolam:
+                <div className="space-y-1 p-3.5 rounded-lg bg-[#F3F5F4] border border-[#D8DFDC]">
+                  <span className="font-semibold text-[#0E342D] flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-[#1B5E50]" />
+                    Jadwal Operasional Kolam
                   </span>
-                  <p className="text-neutral-600 pl-5">
+                  <p className="text-[#18201E] font-medium pl-5">
                     Senin – Minggu: 06:00 – 18:00 WIB
                   </p>
-                  <p className="text-[11px] text-[#6B786F] pl-5">
-                    (Penimbangan & pengambilan sore mulai 15:30 WIB)
+                  <p className="text-[#52605C] pl-5">
+                    Penimbangan & pengambilan sore mulai 15:30 WIB
                   </p>
                 </div>
               </div>
             </div>
 
             {/* Google Maps link card */}
-            <div className="bg-[#E8F3E9] rounded-3xl p-5 border border-[#78B98B]/35 space-y-3 text-center">
-              <div className="w-10 h-10 rounded-full bg-[#1B6044] text-white flex items-center justify-center mx-auto shadow-xs">
-                <MapPin className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-xs font-bold text-[#123F2E]">
-                  Peta Lokasi Budidaya LeleQu
+            <div className="bg-[#0E342D] text-white rounded-lg p-6 space-y-4">
+              <div className="space-y-1">
+                <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#C58B2B]" />
+                  <span>Peta Lokasi Budidaya LeleQu</span>
                 </h4>
-                <p className="text-[11px] text-[#202923]/75 mt-0.5">
+                <p className="text-xs text-white/75 pl-6">
                   Bobotsari, Purbalingga, Jawa Tengah
                 </p>
               </div>
@@ -161,13 +155,13 @@ export const ContactPage = () => {
                 href="https://maps.google.com/?q=Bobotsari+Purbalingga"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2 px-3 rounded-xl bg-white hover:bg-neutral-50 text-xs font-bold text-[#1B6044] border border-[#78B98B]/40 inline-flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
+                className="w-full py-2.5 px-4 rounded-lg bg-[#C58B2B] hover:bg-[#B07A22] text-xs font-bold text-[#0E342D] inline-flex items-center justify-center gap-1.5 transition-colors"
               >
                 <span>Buka Petunjuk Arah di Maps</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
     </div>

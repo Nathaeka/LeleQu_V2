@@ -1,51 +1,53 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext.jsx';
-import { MapPin, Phone, Mail, Instagram, Facebook, ArrowUpRight, Shield, AlertCircle } from 'lucide-react';
+import { ScrollReveal } from '../common/ScrollReveal.jsx';
+import { MapPin, Phone, Mail, Instagram, Facebook, AlertCircle } from 'lucide-react';
 
 export const Footer = () => {
   const { settings } = useApp();
 
   return (
-    <footer className="bg-[#123F2E] text-white pt-16 pb-12 border-t border-neutral-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#1B6044]/60">
+    <footer className="bg-[#0E342D] text-white pt-16 pb-10 border-t border-[#1B5E50]/40 overflow-hidden">
+      <ScrollReveal direction="up" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/15">
           {/* Brand & Story */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#1B6044] flex items-center justify-center p-1.5 shadow-xs overflow-hidden">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-[#1B5E50] flex items-center justify-center p-1.5 overflow-hidden">
                 <img
                   src="/assets/foto/logo_lele2_58eae7d6.png"
                   alt="Logo LeleQu"
-                  className="w-7 h-7 object-contain brightness-0 invert"
+                  className="w-6 h-6 object-contain brightness-0 invert"
                 />
               </div>
-              <span className="text-2xl font-bold tracking-tight text-white">
+              <span className="text-xl font-bold tracking-tight text-white">
                 LeleQu
               </span>
             </div>
-            <p className="text-sm text-[#78B98B]/90 font-medium">
-              "{settings.tagline}"
+            <p className="text-sm text-[#A8CEC3] font-medium">
+              {settings.tagline}
             </p>
-            <p className="text-sm text-neutral-300 leading-relaxed max-w-md">
+            <p className="text-sm text-white/75 leading-relaxed max-w-md">
               {settings.description}
             </p>
 
             {/* Pickup Notice */}
-            <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-neutral-300 flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 text-[#78B98B] shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-lg bg-white/5 border border-white/10 border-l-4 border-l-[#C58B2B] text-xs text-white/85 flex items-start gap-2.5 max-w-md">
+              <AlertCircle className="w-4 h-4 text-[#C58B2B] shrink-0 mt-0.5" />
               <p className="leading-relaxed">
-                <strong className="text-white">Layanan Pickup Only:</strong> Pesanan hanya dapat diambil langsung di lokasi kolam kami sesuai jadwal terkonfirmasi.
+                <strong className="text-white">Pengambilan di Tempat (Pickup Only):</strong> Seluruh pesanan ditimbang dan diambil langsung di lokasi kolam sesuai jadwal.
               </p>
             </div>
 
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center gap-2.5 pt-2">
               <a
                 href={`https://wa.me/${settings.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-[#1B6044] hover:bg-[#78B98B] hover:text-[#123F2E] flex items-center justify-center text-neutral-200 transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#1B5E50] flex items-center justify-center text-white transition-colors"
                 title="WhatsApp"
+                aria-label="WhatsApp LeleQu"
               >
                 <Phone className="w-4 h-4" />
               </a>
@@ -53,8 +55,9 @@ export const Footer = () => {
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-[#1B6044] hover:bg-[#78B98B] hover:text-[#123F2E] flex items-center justify-center text-neutral-200 transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#1B5E50] flex items-center justify-center text-white transition-colors"
                 title="Instagram"
+                aria-label="Instagram LeleQu"
               >
                 <Instagram className="w-4 h-4" />
               </a>
@@ -62,8 +65,9 @@ export const Footer = () => {
                 href="https://facebook.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-[#1B6044] hover:bg-[#78B98B] hover:text-[#123F2E] flex items-center justify-center text-neutral-200 transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#1B5E50] flex items-center justify-center text-white transition-colors"
                 title="Facebook"
+                aria-label="Facebook LeleQu"
               >
                 <Facebook className="w-4 h-4" />
               </a>
@@ -72,10 +76,10 @@ export const Footer = () => {
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h4 className="text-sm font-semibold tracking-wider uppercase text-[#78B98B]">
-              Navigasi Cepat
+            <h4 className="text-sm font-semibold text-white">
+              Navigasi
             </h4>
-            <ul className="space-y-2.5 text-sm text-neutral-300">
+            <ul className="space-y-2.5 text-sm text-white/75">
               <li>
                 <Link to="/" className="hover:text-white transition-colors">
                   Beranda
@@ -111,32 +115,28 @@ export const Footer = () => {
 
           {/* Produk Utama */}
           <div className="space-y-4">
-            <h4 className="text-sm font-semibold tracking-wider uppercase text-[#78B98B]">
-              Produk Ikan Lele
+            <h4 className="text-sm font-semibold text-white">
+              Produk Utama
             </h4>
-            <ul className="space-y-2.5 text-sm text-neutral-300">
+            <ul className="space-y-2.5 text-sm text-white/75">
               <li>
-                <Link to="/products" className="hover:text-white transition-colors flex items-center gap-1">
-                  <span>Lele Segar Konsumsi (8-10)</span>
-                  <ArrowUpRight className="w-3 h-3 text-[#78B98B]" />
+                <Link to="/products" className="hover:text-white transition-colors">
+                  Lele Segar Konsumsi (8-10)
                 </Link>
               </li>
               <li>
-                <Link to="/products" className="hover:text-white transition-colors flex items-center gap-1">
-                  <span>Lele Jumbo Super (6-8)</span>
-                  <ArrowUpRight className="w-3 h-3 text-[#78B98B]" />
+                <Link to="/products" className="hover:text-white transition-colors">
+                  Lele Jumbo Super (6-8)
                 </Link>
               </li>
               <li>
-                <Link to="/products" className="hover:text-white transition-colors flex items-center gap-1">
-                  <span>Lele Frozen Siap Masak</span>
-                  <ArrowUpRight className="w-3 h-3 text-[#78B98B]" />
+                <Link to="/products" className="hover:text-white transition-colors">
+                  Lele Frozen Siap Masak
                 </Link>
               </li>
               <li>
-                <Link to="/products" className="hover:text-white transition-colors flex items-center gap-1">
-                  <span>Fillet Lele Tanpa Duri</span>
-                  <ArrowUpRight className="w-3 h-3 text-[#78B98B]" />
+                <Link to="/products" className="hover:text-white transition-colors">
+                  Fillet Lele Tanpa Duri
                 </Link>
               </li>
             </ul>
@@ -144,22 +144,22 @@ export const Footer = () => {
 
           {/* Kontak & Lokasi Pengambilan */}
           <div className="space-y-4">
-            <h4 className="text-sm font-semibold tracking-wider uppercase text-[#78B98B]">
-              Lokasi Pengambilan (Pickup)
+            <h4 className="text-sm font-semibold text-white">
+              Lokasi Kolam & Kontak
             </h4>
-            <ul className="space-y-3 text-sm text-neutral-300">
+            <ul className="space-y-3 text-sm text-white/75">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#78B98B] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#A8CEC3] shrink-0 mt-0.5" />
                 <span className="leading-relaxed">
                   {settings.address}
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#78B98B] shrink-0" />
+                <Phone className="w-4 h-4 text-[#A8CEC3] shrink-0" />
                 <span>{settings.phone_display}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#78B98B] shrink-0" />
+                <Mail className="w-4 h-4 text-[#A8CEC3] shrink-0" />
                 <span>{settings.email}</span>
               </li>
             </ul>
@@ -167,22 +167,11 @@ export const Footer = () => {
         </div>
 
         {/* Bottom row */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
-          <p>© {new Date().getFullYear()} LeleQu Indonesia. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <span className="hover:text-white transition-colors">
-              Budidaya Ikan Lele Berkualitas
-            </span>
-            <Link
-              to="/admin/login"
-              className="flex items-center gap-1 hover:text-white transition-colors text-neutral-400"
-            >
-              <Shield className="w-3.5 h-3.5" />
-              <span>Admin Portal</span>
-            </Link>
-          </div>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+          <p>© {new Date().getFullYear()} LeleQu Indonesia. Seluruh hak cipta dilindungi.</p>
+          <span>Budidaya & Pasokan Ikan Lele Segar</span>
         </div>
-      </div>
+      </ScrollReveal>
     </footer>
   );
 };

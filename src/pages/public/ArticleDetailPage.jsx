@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext.jsx';
 import { ArticleCard } from '../../components/articles/ArticleCard.jsx';
+import { ScrollReveal } from '../../components/common/ScrollReveal.jsx';
 import {
   ArrowLeft,
   Clock,
@@ -120,110 +121,117 @@ export const ArticleDetailPage = () => {
       <div>
         <Link
           to="/articles"
-          className="inline-flex items-center gap-2 text-xs font-bold text-[#1B6044] hover:text-[#123F2E] transition-colors p-1 group"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[#1B5E50] hover:text-[#0E342D] transition-colors"
         >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft className="w-4 h-4" />
           <span>Kembali ke Semua Artikel</span>
         </Link>
       </div>
 
       {/* Header Info */}
-      <header className="space-y-4">
-        <div className="inline-block px-3 py-1 rounded-lg bg-[#E8F3E9] text-xs font-bold text-[#123F2E] tracking-wide">
-          {article.category}
-        </div>
-
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#202923] tracking-tight leading-snug">
-          {article.title}
-        </h1>
-
-        <div className="flex flex-wrap items-center justify-between gap-4 py-3.5 border-y border-neutral-200 text-xs text-[#6B786F]">
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="flex items-center gap-1.5 font-bold text-[#202923]">
-              <User className="w-4 h-4 text-[#1B6044]" />
-              <span>{article.author}</span>
-            </span>
-            <span>·</span>
-            <span className="flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-[#1B6044]" />
-              <span>{article.published_at}</span>
-            </span>
-            <span>·</span>
-            <span className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-[#1B6044]" />
-              <span>{article.read_time}</span>
-            </span>
+      <ScrollReveal direction="up">
+        <header className="space-y-4">
+          <div className="inline-block px-2.5 py-1 rounded bg-[#FBF5E6] border border-[#C58B2B]/30 text-xs font-semibold text-[#926411]">
+            {article.category}
           </div>
 
-          <button
-            onClick={handleShare}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-neutral-200 hover:bg-neutral-50 text-xs font-semibold text-neutral-700 transition-colors cursor-pointer"
-            title="Salin tautan artikel"
-            aria-label="Bagikan artikel"
-          >
-            {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-600" />
-            ) : (
-              <Share2 className="w-3.5 h-3.5 text-neutral-500" />
-            )}
-            <span>{copied ? 'Tautan Disalin!' : 'Bagikan'}</span>
-          </button>
-        </div>
-      </header>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0E342D] tracking-tight leading-snug">
+            {article.title}
+          </h1>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 py-3.5 border-y border-[#D8DFDC] text-xs text-[#52605C]">
+            <div className="flex flex-wrap items-center gap-5">
+              <span className="flex items-center gap-1.5 font-semibold text-[#18201E]">
+                <User className="w-4 h-4 text-[#1B5E50]" />
+                <span>{article.author}</span>
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-[#1B5E50]" />
+                <span>{article.published_at}</span>
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#1B5E50]" />
+                <span>{article.read_time}</span>
+              </span>
+            </div>
+
+            <button
+              onClick={handleShare}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D8DFDC] hover:bg-[#F3F5F4] text-xs font-semibold text-[#18201E] transition-colors cursor-pointer"
+              title="Salin tautan artikel"
+              aria-label="Bagikan artikel"
+            >
+              {copied ? (
+                <Check className="w-3.5 h-3.5 text-[#1B5E50]" />
+              ) : (
+                <Share2 className="w-3.5 h-3.5 text-[#52605C]" />
+              )}
+              <span>{copied ? 'Tautan Disalin' : 'Bagikan'}</span>
+            </button>
+          </div>
+        </header>
+      </ScrollReveal>
 
       {/* Featured Thumbnail */}
-      <figure className="aspect-16/9 rounded-3xl overflow-hidden bg-neutral-100 border border-neutral-200 shadow-sm">
-        <img
-          src={article.thumbnail}
-          alt={article.title}
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover"
-          onError={(e) => {
-            e.target.src = '/assets/foto/kolam_lele_8e878a5c.jpeg';
-          }}
-        />
-      </figure>
+      <ScrollReveal direction="fade" delay={0.06}>
+        <figure className="aspect-16/9 rounded-lg overflow-hidden bg-[#F3F5F4] border border-[#D8DFDC]">
+          <img
+            src={article.thumbnail}
+            alt={article.title}
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover"
+            onError={(e) => {
+              e.target.src = '/assets/foto/kolam_lele_8e878a5c.jpeg';
+            }}
+          />
+        </figure>
+      </ScrollReveal>
 
       {/* Article Body Content */}
-      <div className="prose max-w-none text-[#202923] text-sm sm:text-base leading-relaxed space-y-6 whitespace-pre-line font-normal">
-        {article.content}
-      </div>
+      <ScrollReveal direction="up" delay={0.08}>
+        <div className="prose max-w-none text-[#18201E] text-sm sm:text-base leading-relaxed space-y-6 whitespace-pre-line font-normal">
+          {article.content}
+        </div>
+      </ScrollReveal>
 
       {/* Author Profile Card */}
-      <div className="p-6 rounded-3xl bg-[#F8FAF6] border border-neutral-200 flex items-start gap-4">
-        <div className="w-12 h-12 rounded-2xl bg-[#1B6044] text-white flex items-center justify-center font-extrabold text-base shrink-0 shadow-xs">
-          {article.author ? article.author.charAt(0) : 'L'}
+      <ScrollReveal direction="left">
+        <div className="p-6 rounded-lg bg-[#F3F5F4] border border-[#D8DFDC] flex items-start gap-4">
+          <div className="w-11 h-11 rounded-lg bg-[#0E342D] text-white flex items-center justify-center font-bold text-base shrink-0">
+            {article.author ? article.author.charAt(0) : 'L'}
+          </div>
+          <div className="space-y-1">
+            <h4 className="text-sm font-bold text-[#0E342D]">{article.author}</h4>
+            <p className="text-xs text-[#52605C] leading-relaxed">
+              Praktisi & pemerhati budidaya perikanan air tawar di LeleQu. Berkomitmen membagikan
+              wawasan berbasis praktik lapangan untuk mendukung kemajuan budidaya lele yang bersih dan higienis.
+            </p>
+          </div>
         </div>
-        <div className="space-y-1">
-          <h4 className="text-sm font-bold text-[#202923]">{article.author}</h4>
-          <p className="text-xs text-[#6B786F] leading-relaxed">
-            Praktisi & pemerhati budidaya perikanan air tawar di LeleQu. Berkomitmen membagikan
-            wawasan berbasis praktik lapangan untuk mendukung kemajuan budidaya lele nusantara yang bersih dan higienis.
-          </p>
-        </div>
-      </div>
+      </ScrollReveal>
 
       {/* Related Articles Section */}
       {relatedArticles.length > 0 && (
-        <section className="space-y-6 pt-10 border-t border-neutral-200">
-          <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold text-[#202923]">Artikel Edukasi Terkait Lainnya</h3>
+        <section className="space-y-6 pt-10 border-t border-[#D8DFDC]">
+          <ScrollReveal direction="up" className="flex items-center justify-between">
+            <h3 className="text-lg font-bold text-[#0E342D]">Artikel Edukasi Terkait Lainnya</h3>
             <Link
               to="/articles"
-              className="text-xs font-bold text-[#1B6044] hover:underline"
+              className="text-xs font-semibold text-[#1B5E50] hover:text-[#0E342D] transition-colors"
             >
-              Lihat Semua Artikel →
+              Lihat semua artikel
             </Link>
-          </div>
+          </ScrollReveal>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {relatedArticles.map((relArt) => (
-              <ArticleCard
-                key={relArt.id}
-                article={relArt}
-                onSelect={(selected) => {
-                  navigate(`/articles/${selected.slug}`);
-                }}
-              />
+            {relatedArticles.map((relArt, idx) => (
+              <ScrollReveal key={relArt.id} direction="up" delay={idx * 0.08}>
+                <ArticleCard
+                  article={relArt}
+                  onSelect={(selected) => {
+                    navigate(`/articles/${selected.slug}`);
+                  }}
+                />
+              </ScrollReveal>
             ))}
           </div>
         </section>

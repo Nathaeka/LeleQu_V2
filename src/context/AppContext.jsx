@@ -1,32 +1,9 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import { initialArticles, initialSettings } from '../data/initialData.js';
 import { productApi } from '../services/productApi.js';
 import { API_BASE_URL } from '../config/api.js';
 
 const AppContext = createContext(undefined);
-
-// Helper to sanitize product names and descriptions from legacy Sangkuriang/Grade words
-const sanitizeLoadedProducts = (items) => {
-  return items.map((p) => {
-    let cleanName = p.name
-      .replace(/Ikan\s*Lele\s*Sangkuriang\s*Segar\s*—\s*(?:Grade\s*)?/gi, 'Ikan Lele ')
-      .replace(/Ikan\s*Lele\s*Segar\s*—\s*(?:Ukuran\s*)?/gi, 'Ikan Lele ')
-      .replace(/Sangkuriang/gi, '')
-      .replace(/Grade/gi, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-
-    return {
-      ...p,
-      name: cleanName,
-      image_url: (p.image_url || '').replace(/^\/public\//, '/'),
-      grade: (p.grade || '').replace(/Grade\s*/gi, '').trim(),
-      description: (p.description || '')
-        .replace(/Sangkuriang/gi, 'pilihan')
-        .replace(/Grade/gi, 'ukuran'),
-    };
-  });
-};
 
 const sanitizeLoadedArticles = (items) => {
   return items.map((a) => ({
@@ -147,17 +124,17 @@ export const AppProvider = ({ children }) => {
   }, [currentAdmin]);
 
   // Toast helper
-  const showToast = (message, type = 'success') => {
+  const showToast = useCallback((message, type = 'success') => {
     const id = Date.now().toString() + Math.random().toString().slice(-4);
     setToasts((prev) => [...prev, { id, type, message }]);
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 4000);
-  };
+  }, []);
 
-  const removeToast = (id) => {
+  const removeToast = useCallback((id) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
-  };
+  }, []);
 
   // Products CRUD (Terhubung ke NestJS Backend API)
   const addProduct = async (prodData) => {
@@ -225,9 +202,9 @@ export const AppProvider = ({ children }) => {
   };
 
   // Public Order Form Simulation (Section H & F: No admin inbox/orders CRUD, simulation for frontend UTS)
-  const addOrder = (orderData) => {
+  const addOrder = useCallback((orderData) => {
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    const orderNumber = `ORD-2024-${randomSuffix}`;
+    const orderNumber = `ORD-${new Date().getFullYear()}-${randomSuffix}`;
     const newOrder = {
       ...orderData,
       id: 'ord-' + Date.now(),
@@ -240,25 +217,25 @@ export const AppProvider = ({ children }) => {
     };
     showToast(`Pesanan #${orderNumber} berhasil dibuat! Silakan konfirmasi via WhatsApp.`);
     return newOrder;
-  };
+  }, [showToast]);
 
   // Settings
-  const updateSettings = (newSettings) => {
+  const updateSettings = useCallback((newSettings) => {
     setSettings((prev) => ({ ...prev, ...newSettings }));
     showToast('Pengaturan perusahaan berhasil disimpan.');
-  };
+  }, [showToast]);
 
-  const resetAllData = () => {
+  const resetAllData = useCallback(() => {
     localStorage.removeItem('lelequ_articles_v2');
     localStorage.removeItem('lelequ_settings_v3');
     fetchProducts();
     fetchArticles();
     setSettings(initialSettings);
     showToast('Seluruh data berhasil di-reset ke data awal.', 'info');
-  };
+  }, [fetchProducts, fetchArticles, showToast]);
 
   // Auth Simulation
-  const loginAdmin = (email, pass) => {
+  const loginAdmin = useCallback((email, pass) => {
     const normalized = email.trim().toLowerCase();
     if (normalized === 'admin@lelequ.com' && pass === 'admin123') {
       const user = {
@@ -280,58 +257,85 @@ export const AppProvider = ({ children }) => {
     }
     showToast('Email atau password tidak sesuai.', 'error');
     return false;
-  };
+  }, [showToast]);
 
-  const logoutAdmin = () => {
+  const logoutAdmin = useCallback(() => {
     setCurrentAdmin(null);
     showToast('Anda telah logout dari Admin Dashboard.', 'info');
-  };
+  }, [showToast]);
 
-  const openOrderModal = (prod) => {
+  const openOrderModal = useCallback((prod) => {
     setOrderProduct(prod || products[0] || null);
     setIsOrderModalOpen(true);
-  };
+  }, [products]);
 
-  const closeOrderModal = () => {
+  const closeOrderModal = useCallback(() => {
     setIsOrderModalOpen(false);
     setOrderProduct(null);
-  };
+  }, []);
+
+  const contextValue = useMemo(
+    () => ({
+      products,
+      loadingProducts,
+      errorProducts,
+      fetchProducts,
+      addProduct,
+      updateProduct,
+      deleteProduct,
+      articles,
+      loadingArticles,
+      errorArticles,
+      fetchArticles,
+      addArticle,
+      updateArticle,
+      deleteArticle,
+      addOrder,
+      settings,
+      updateSettings,
+      resetAllData,
+      currentAdmin,
+      loginAdmin,
+      logoutAdmin,
+      toasts,
+      showToast,
+      removeToast,
+      selectedProduct,
+      setSelectedProduct,
+      isOrderModalOpen,
+      orderProduct,
+      openOrderModal,
+      closeOrderModal,
+    }),
+    [
+      products,
+      loadingProducts,
+      errorProducts,
+      fetchProducts,
+      articles,
+      loadingArticles,
+      errorArticles,
+      fetchArticles,
+      addOrder,
+      settings,
+      updateSettings,
+      resetAllData,
+      currentAdmin,
+      loginAdmin,
+      logoutAdmin,
+      toasts,
+      showToast,
+      removeToast,
+      selectedProduct,
+      isOrderModalOpen,
+      orderProduct,
+      openOrderModal,
+      closeOrderModal,
+    ]
+  );
 
   return (
-    <AppContext.Provider
-      value={{
-        products,
-        loadingProducts,
-        errorProducts,
-        fetchProducts,
-        addProduct,
-        updateProduct,
-        deleteProduct,
-        articles,
-        loadingArticles,
-        errorArticles,
-        fetchArticles,
-        addArticle,
-        updateArticle,
-        deleteArticle,
-        addOrder,
-        settings,
-        updateSettings,
-        resetAllData,
-        currentAdmin,
-        loginAdmin,
-        logoutAdmin,
-        toasts,
-        showToast,
-        removeToast,
-        selectedProduct,
-        setSelectedProduct,
-        isOrderModalOpen,
-        orderProduct,
-        openOrderModal,
-        closeOrderModal,
-      }}
-    >
+    <AppContext.Provider value={contextValue}>
       {children}
     </AppContext.Provider>
   );

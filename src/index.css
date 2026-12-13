@@ -3,14 +3,17 @@
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  --color-brand-forest: #123F2E;
-  --color-brand-primary: #1B6044;
-  --color-brand-fresh: #78B98B;
-  --color-brand-mint: #E8F3E9;
-  --color-brand-offwhite: #F8FAF6;
-  --color-brand-dark: #202923;
-  --color-brand-secondary: #6B786F;
+  --color-brand-forest: #0E342D;
+  --color-brand-primary: #1B5E50;
+  --color-brand-fresh: #4D8B7B;
+  --color-brand-mint: #EBF2F0;
+  --color-brand-offwhite: #F3F5F4;
+  --color-brand-dark: #18201E;
+  --color-brand-secondary: #52605C;
+  --color-brand-border: #D8DFDC;
+  --color-brand-ochre-text: #926411;
+  --color-brand-ochre: #C58B2B;
+  --color-brand-ochre-tint: #FBF5E6;
 }
 
 body {
