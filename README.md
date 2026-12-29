@@ -93,3 +93,16 @@ Dari root folder `LeleQu_V2` (gunakan 2 terminal terpisah):
 - **Security Headers (`helmet`):** Diaktifkan di `backend/src/main.ts` (`app.use(helmet())`).
 - **Rate Limiting (`@nestjs/throttler`):** Dikonfigurasi di `backend/src/app.module.ts` dan dibatasi 5 percobaan per menit pada `POST /auth/login` (`backend/src/auth/auth.controller.ts`), menghasilkan HTTP `429 Too Many Requests` bila terlampaui.
 - **Mitigasi SQL Injection & XSS:** Seluruh query database menggunakan parameterized query Prisma ORM dan validasi input ketat `ValidationPipe` + `class-validator`; di sisi React tidak ada pemakaian `dangerouslySetInnerHTML`, dan URL gambar disanitasi terhadap skema `javascript:`/`data:`/`vbscript:` di `ProductsService`.
+
+## Laporan Hasil Integrasi AI (Pekan 13)
+
+### (a) Risiko OWASP Top 10 for LLM Applications yang Relevan & Mitigasinya
+
+- **LLM01: Prompt Injection:** Dimigasi melalui `system_instruction` di `backend/src/ai/ai.service.ts`, validasi panjang input (10-500 karakter) di `GenerateProductDraftDto`, dan fungsi `normalizeProductDraft()` (`backend/src/ai/ai-output.normalizer.ts`) yang menolak balasan non-JSON/pola injection (`HACKED`) serta menggantinya dengan nilai fallback aman.
+- **LLM02: Insecure Output Handling:** Output mentah model tidak pernah dirender sebagai HTML dan tidak langsung disimpan ke PostgreSQL; tiap field divalidasi ulang tipe/rentangnya, dibersihkan dari tag `< >` dan karakter kontrol, serta hanya mengisi form sebagai draf (*human-in-the-loop* di `ManageProducts.jsx`).
+- **LLM04: Model Denial of Service / Unbounded Consumption:** Endpoint `POST /ai/product-draft` dilindungi `JwtAuthGuard`, dibatasi rate limit 10 request/menit (`@Throttle`), dan panggilan ke Gemini dibatasi timeout 15 detik (`AbortController`).
+- **LLM06: Sensitive Information Disclosure:** `GEMINI_API_KEY` hanya disimpan di `backend/.env` (dikecualikan di `.gitignore`) dan dikirim lewat header `x-goog-api-key` dari sisi server, tidak pernah terekspos ke frontend.
+
+### (b) Satu Keputusan Desain Paling Menarik / Sulit
+
+Merancang normalisasi per-field di `normalizeProductDraft()` agar sistem tetap stabil tanpa menggagalkan seluruh draf ketika satu field dari model tidak sesuai format atau terkena *prompt injection*. Setiap field divalidasi secara independen dengan nilai fallback masing-masing, lalu daftar field yang memakai fallback dikirim melalui `meta.fallbackFields` agar admin tahu bagian mana yang perlu dicek ulang sebelum menyimpan ke database.
