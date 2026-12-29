@@ -1,4 +1,12 @@
 import { PRODUCTS_ENDPOINT } from '../config/api.js';
+import { getAccessToken } from './authApi.js';
+
+const buildAuthHeaders = (extraHeaders = {}) => {
+  const token = getAccessToken();
+  return token
+    ? { ...extraHeaders, Authorization: `Bearer ${token}` }
+    : { ...extraHeaders };
+};
 
 // Normalisasi path gambar lama (/public/assets/...) ke path public Vite (/assets/...)
 const normalizeImagePath = (url) => {
@@ -81,7 +89,9 @@ const parseApiResponse = async (response) => {
     const message = Array.isArray(rawMessage)
       ? rawMessage.join(' ')
       : rawMessage || `Permintaan gagal (HTTP ${response.status})`;
-    throw new Error(message);
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
   }
 
   return body;
@@ -106,9 +116,9 @@ export const productApi = {
     const dto = mapFrontendProductToDto(prodData);
     const response = await fetch(PRODUCTS_ENDPOINT, {
       method: 'POST',
-      headers: {
+      headers: buildAuthHeaders({
         'Content-Type': 'application/json',
-      },
+      }),
       body: JSON.stringify(dto),
     });
     const body = await parseApiResponse(response);
@@ -120,9 +130,9 @@ export const productApi = {
     const dto = mapFrontendProductToDto(prodData);
     const response = await fetch(`${PRODUCTS_ENDPOINT}/${id}`, {
       method: 'PATCH',
-      headers: {
+      headers: buildAuthHeaders({
         'Content-Type': 'application/json',
-      },
+      }),
       body: JSON.stringify(dto),
     });
     const body = await parseApiResponse(response);
@@ -133,6 +143,7 @@ export const productApi = {
   async remove(id) {
     const response = await fetch(`${PRODUCTS_ENDPOINT}/${id}`, {
       method: 'DELETE',
+      headers: buildAuthHeaders(),
     });
     const body = await parseApiResponse(response);
     const item = body?.data ?? body;

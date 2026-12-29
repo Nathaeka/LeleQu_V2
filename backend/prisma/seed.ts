@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client';
+import * as bcrypt from 'bcrypt';
 
 // Assisted-by: Antigravity:Gemini 4 Hydrogen (2026-12-08)
 const prisma = new PrismaClient();
@@ -105,6 +106,19 @@ async function main() {
     });
   }
   console.log(`Seeded ${initialProducts.length} products.`);
+
+  // Assisted-by: Antigravity:Gemini 4 Neon (2026-12-15)
+  const adminPasswordHash = await bcrypt.hash('admin123', 10);
+  await prisma.user.upsert({
+    where: { email: 'admin@lelequ.com' },
+    update: {},
+    create: {
+      name: 'Administrator LeleQu',
+      email: 'admin@lelequ.com',
+      password: adminPasswordHash,
+    },
+  });
+  console.log('Seeded default admin user (admin@lelequ.com).');
 }
 
 main()

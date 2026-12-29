@@ -1,5 +1,11 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import { initialArticles, initialSettings } from '../data/initialData.js';
+import {
+  authApi,
+  clearAuthSession,
+  getStoredAuth,
+  saveAuthSession,
+} from '../services/authApi.js';
 import { productApi } from '../services/productApi.js';
 import { API_BASE_URL } from '../config/api.js';
 
@@ -32,14 +38,10 @@ export const AppProvider = ({ children }) => {
     }
   });
 
-  // Admin auth state
+  // Admin auth state (JWT session)
   const [currentAdmin, setCurrentAdmin] = useState(() => {
-    try {
-      const stored = localStorage.getItem('lelequ_admin_session');
-      return stored ? JSON.parse(stored) : null;
-    } catch {
-      return null;
-    }
+    const stored = getStoredAuth();
+    return stored?.user || null;
   });
 
   // Toasts state
@@ -116,12 +118,30 @@ export const AppProvider = ({ children }) => {
   }, [settings]);
 
   useEffect(() => {
-    if (currentAdmin) {
-      localStorage.setItem('lelequ_admin_session', JSON.stringify(currentAdmin));
-    } else {
-      localStorage.removeItem('lelequ_admin_session');
+    const stored = getStoredAuth();
+    if (!stored?.accessToken) {
+      return;
     }
-  }, [currentAdmin]);
+
+    let cancelled = false;
+    authApi
+      .getProfile(stored.accessToken)
+      .then((user) => {
+        if (!cancelled && user) {
+          setCurrentAdmin(user);
+        }
+      })
+      .catch((err) => {
+        if (!cancelled && err.status === 401) {
+          clearAuthSession();
+          setCurrentAdmin(null);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Toast helper
   const showToast = useCallback((message, type = 'success') => {
@@ -136,7 +156,23 @@ export const AppProvider = ({ children }) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
-  // Products CRUD (Terhubung ke NestJS Backend API)
+  // Products CRUD (Terhubung ke NestJS Backend API + JWT AuthGuard)
+  const handleUnauthorizedError = useCallback(
+    (err) => {
+      if (err?.status === 401) {
+        clearAuthSession();
+        setCurrentAdmin(null);
+        showToast(
+          'Sesi autentikasi tidak valid atau telah kedaluwarsa. Silakan login kembali.',
+          'error'
+        );
+        return true;
+      }
+      return false;
+    },
+    [showToast]
+  );
+
   const addProduct = async (prodData) => {
     try {
       const created = await productApi.create(prodData);
@@ -144,7 +180,9 @@ export const AppProvider = ({ children }) => {
       showToast('Produk lele berhasil ditambahkan ke backend.');
       return { success: true, data: created };
     } catch (err) {
-      showToast(err.message || 'Gagal menambahkan produk ke server.', 'error');
+      if (!handleUnauthorizedError(err)) {
+        showToast(err.message || 'Gagal menambahkan produk ke server.', 'error');
+      }
       return { success: false, error: err.message };
     }
   };
@@ -160,7 +198,9 @@ export const AppProvider = ({ children }) => {
       showToast('Data produk berhasil diperbarui di backend.');
       return { success: true, data: updatedProduct };
     } catch (err) {
-      showToast(err.message || 'Gagal memperbarui produk di server.', 'error');
+      if (!handleUnauthorizedError(err)) {
+        showToast(err.message || 'Gagal memperbarui produk di server.', 'error');
+      }
       return { success: false, error: err.message };
     }
   };
@@ -174,7 +214,9 @@ export const AppProvider = ({ children }) => {
       showToast('Produk telah dihapus dari katalog backend.', 'info');
       return { success: true };
     } catch (err) {
-      showToast(err.message || 'Gagal menghapus produk dari server.', 'error');
+      if (!handleUnauthorizedError(err)) {
+        showToast(err.message || 'Gagal menghapus produk dari server.', 'error');
+      }
       return { success: false, error: err.message };
     }
   };
@@ -234,32 +276,46 @@ export const AppProvider = ({ children }) => {
     showToast('Seluruh data berhasil di-reset ke data awal.', 'info');
   }, [fetchProducts, fetchArticles, showToast]);
 
-  // Auth Simulation
-  const loginAdmin = useCallback((email, pass) => {
-    const normalized = email.trim().toLowerCase();
-    if (normalized === 'admin@lelequ.com' && pass === 'admin123') {
-      const user = {
-        name: 'Administrator LeleQu',
-        email: 'admin@lelequ.com',
-      };
-      setCurrentAdmin(user);
-      showToast('Login berhasil. Selamat datang di CMS LeleQu!');
-      return true;
-    }
-    if (normalized.includes('@') && pass.length >= 4) {
-      const user = {
-        name: normalized.split('@')[0],
-        email: normalized,
-      };
-      setCurrentAdmin(user);
-      showToast('Login berhasil.');
-      return true;
-    }
-    showToast('Email atau password tidak sesuai.', 'error');
-    return false;
-  }, [showToast]);
+  // Auth JWT (NestJS Backend)
+  const loginAdmin = useCallback(
+    async (email, pass, rememberMe = true) => {
+      try {
+        const session = await authApi.login({
+          email: email.trim().toLowerCase(),
+          password: pass,
+        });
+        saveAuthSession(session, rememberMe);
+        setCurrentAdmin(session.user);
+        showToast('Login berhasil. Selamat datang di CMS LeleQu!');
+        return { success: true, data: session };
+      } catch (err) {
+        showToast(err.message || 'Email atau password tidak sesuai.', 'error');
+        return { success: false, error: err.message };
+      }
+    },
+    [showToast]
+  );
+
+  const registerAdmin = useCallback(
+    async (name, email, pass) => {
+      try {
+        const result = await authApi.register({
+          name: name.trim(),
+          email: email.trim().toLowerCase(),
+          password: pass,
+        });
+        showToast('Registrasi akun berhasil. Silakan masuk dengan akun Anda.');
+        return { success: true, data: result };
+      } catch (err) {
+        showToast(err.message || 'Registrasi akun gagal.', 'error');
+        return { success: false, error: err.message };
+      }
+    },
+    [showToast]
+  );
 
   const logoutAdmin = useCallback(() => {
+    clearAuthSession();
     setCurrentAdmin(null);
     showToast('Anda telah logout dari Admin Dashboard.', 'info');
   }, [showToast]);
@@ -296,6 +352,7 @@ export const AppProvider = ({ children }) => {
       resetAllData,
       currentAdmin,
       loginAdmin,
+      registerAdmin,
       logoutAdmin,
       toasts,
       showToast,
@@ -322,6 +379,7 @@ export const AppProvider = ({ children }) => {
       resetAllData,
       currentAdmin,
       loginAdmin,
+      registerAdmin,
       logoutAdmin,
       toasts,
       showToast,
