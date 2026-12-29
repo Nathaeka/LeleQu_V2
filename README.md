@@ -1,210 +1,108 @@
-# LeleQu — Website Resmi, CMS & NestJS Backend (BAB 9)
+# LeleQu - Full-Stack Web App (React + NestJS + PostgreSQL + JWT Auth)
 
-Aplikasi web perusahaan akuakultur modern **LeleQu** (Budidaya & Pasokan Ikan Lele Segar, Sistem Pickup Only) yang kini dilengkapi backend **NestJS (MVC Architecture)** untuk pengelolaan CRUD data produk.
+Aplikasi web perusahaan akuakultur **LeleQu** (website publik dan Dashboard Admin CMS) yang terintegrasi dengan backend **NestJS**, database **PostgreSQL** via **Prisma ORM**, autentikasi **JWT + bcrypt**, serta keamanan dasar (**Helmet** & **Rate Limiting**).
 
-## Deskripsi Proyek
+## Tech Stack
 
-Proyek ini terdiri dari dua bagian dalam satu repository:
-- **Frontend (`src/`)**: Website publik (Beranda, Tentang Kami, Katalog Produk, Pemesanan Pickup Only, Artikel Edukasi, Kontak) dan Dashboard Admin CMS (`/admin`) menggunakan React + Vite + JavaScript + Tailwind CSS.
-- **Backend (`backend/`)**: REST API berbasis NestJS + TypeScript dengan struktur MVC (`Module`, `Controller`, `Service`, `Entity`, `DTO`) yang mengelola resource `products` menggunakan penyimpanan array sementara di memori.
+- **Frontend (`frontend/`):** React 19, Vite 8, React Router DOM 7, Tailwind CSS v4, Lucide React, Motion.
+- **Backend (`backend/`):** NestJS 11, TypeScript, Prisma ORM 6, PostgreSQL, `bcrypt`, `@nestjs/jwt`, `@nestjs/passport`, `passport-jwt`, `helmet`, `@nestjs/throttler`, `class-validator`.
 
-> **Catatan Penyimpanan Data (In-Memory):**  
-> Pada tahap implementasi BAB 9 ini, backend belum menggunakan database maupun ORM. Data produk disimpan di dalam array memori di `ProductsService`, sehingga setiap perubahan (`POST`, `PATCH`, `DELETE`) akan kembali ke 5 data awal apabila server backend direstart.
+## Persyaratan Instalasi
 
----
+- Node.js v20+ dan npm
+- PostgreSQL aktif secara lokal (contoh port `6767` atau `5432`)
 
-## Teknologi yang Digunakan
+## Konfigurasi Environment (`.env`)
 
-### Frontend
-- React 19 + React Router DOM 7
-- Vite 8
-- JavaScript (JSX)
-- Tailwind CSS v4
-- Lucide React Icons
+1. Salin `backend/.env.example` menjadi `backend/.env` lalu sesuaikan nilainya:
+   ```env
+   DATABASE_URL="postgresql://postgres:password@localhost:6767/lelequ_db?schema=public"
+   PORT=3001
+   CORS_ORIGIN=http://localhost:3000,http://localhost:5173
+   JWT_SECRET="ganti_dengan_secret_acak_minimal_32_karakter"
+   JWT_EXPIRES_IN="1d"
+   ```
+2. (Opsional) Salin `frontend/.env.example` menjadi `frontend/.env` bila URL backend bukan `http://localhost:3001`:
+   ```env
+   VITE_API_BASE_URL=http://localhost:3001
+   ```
 
-### Backend
-- NestJS 11 (TypeScript)
-- `class-validator` & `class-transformer`
-- `@nestjs/mapped-types`
-- REST Client (`products.http`) untuk pengujian endpoint
+## Instalasi & Menjalankan PostgreSQL + Prisma Migration
 
----
+1. Pastikan layanan PostgreSQL lokal berjalan dan database `lelequ_db` sudah dibuat.
+2. Instal dependensi backend dan frontend:
+   ```powershell
+   cd backend
+   npm install
+   cd ..\frontend
+   npm install
+   ```
+3. Jalankan Prisma Migration dan Seed akun admin + produk awal:
+   ```powershell
+   cd ..\backend
+   npx prisma migrate deploy
+   npx ts-node prisma/seed.ts
+   ```
 
-## Struktur Folder
+## Cara Menjalankan Aplikasi
 
-```text
-.
-├── backend/
-│   ├── src/
-│   │   ├── products/
-│   │   │   ├── dto/
-│   │   │   │   ├── create-product.dto.ts
-│   │   │   │   └── update-product.dto.ts
-│   │   │   ├── entities/
-│   │   │   │   └── product.entity.ts
-│   │   │   ├── products.controller.ts
-│   │   │   ├── products.controller.spec.ts
-│   │   │   ├── products.service.ts
-│   │   │   ├── products.service.spec.ts
-│   │   │   └── products.module.ts
-│   │   ├── app.controller.ts
-│   │   ├── app.module.ts
-│   │   ├── app.service.ts
-│   │   └── main.ts
-│   ├── test/
-│   ├── .env.example
-│   ├── nest-cli.json
-│   ├── package.json
-│   └── tsconfig.json
-├── docs/
-│   └── screenshots/
-│       └── README.md
-├── public/
-│   ├── assets/foto/
-│   └── data/
-├── src/
-│   ├── components/
-│   ├── config/
-│   │   └── api.js
-│   ├── context/
-│   │   └── AppContext.jsx
-│   ├── data/
-│   ├── layouts/
-│   ├── pages/
-│   ├── services/
-│   │   └── productApi.js
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── .env.example
-├── index.html
-├── package.json
-├── products.http
-├── README.md
-└── vite.config.js
-```
+Dari root folder `LeleQu_V2` (gunakan 2 terminal terpisah):
 
----
+- **Terminal 1 (Backend NestJS, port `3001`):**
+  ```powershell
+  npm run dev:backend
+  ```
+  *(Atau `cd backend` lalu `npm run start:dev` / `npm run dev`.)*
 
-## Instalasi Dependency
+- **Terminal 2 (Frontend React + Vite, port `3000`):**
+  ```powershell
+  npm run dev
+  ```
+  *(Atau `cd frontend` lalu `npm run dev`.)*
 
-Frontend dan backend memiliki `package.json` terpisah sehingga dapat diinstal dan dijalankan secara mandiri.
+## Akun Pengujian (Hasil Seed)
 
-### 1. Instalasi Dependency Frontend (Root)
-```bash
-npm install
-```
+- **URL Login/Registrasi Admin:** `http://localhost:3000/admin/login`
+- **Email:** `admin@lelequ.com`
+- **Password:** `admin123` *(tersimpan sebagai hash `bcrypt` di tabel `users` PostgreSQL)*
 
-### 2. Instalasi Dependency Backend (`backend/`)
-```bash
-cd backend
-npm install
-```
+## Daftar Endpoint API
 
----
+### Autentikasi (`/auth`)
 
-## Cara Menjalankan Frontend dan Backend
-
-Jalankan **2 terminal terpisah**:
-
-### Terminal 1 — Menjalankan Backend NestJS (Port `3001`)
-```bash
-cd backend
-npm run start:dev
-```
-API backend akan berjalan pada `http://localhost:3001` (dapat diubah via environment variable `PORT`).
-
-### Terminal 2 — Menjalankan Frontend React + Vite (Port `3000`)
-```bash
-npm run dev
-```
-Aplikasi frontend berjalan pada `http://localhost:3000`.  
-Konfigurasi base URL API frontend berada di `src/config/api.js` dan dapat disesuaikan menggunakan variabel `VITE_API_BASE_URL` (lihat `.env.example`).
-
----
-
-## Daftar Endpoint API (`ProductsController`)
-
-| HTTP Method | Endpoint | Fungsi | Status Sukses |
+| Method | Endpoint | Akses | Keterangan |
 |---|---|---|---|
-| `GET` | `/products` | Mengambil seluruh daftar produk | `200 OK` |
-| `GET` | `/products/:id` | Mengambil detail produk berdasarkan ID | `200 OK` |
-| `POST` | `/products` | Menambahkan produk baru | `201 Created` |
-| `PATCH` | `/products/:id` | Mengubah sebagian/seluruh data produk | `200 OK` |
-| `DELETE` | `/products/:id` | Menghapus produk berdasarkan ID | `200 OK` |
+| `POST` | `/auth/register` | Publik | Registrasi user baru (password di-hash `bcrypt`) |
+| `POST` | `/auth/login` | Publik (Rate-limited: 5 req/menit) | Login & menerbitkan JWT `accessToken` |
+| `GET` | `/auth/profile` | Privat (`Bearer <token>`) | Mengambil profil user dari token JWT aktif |
 
-Seluruh response menggunakan format JSON yang konsisten:
-```json
-{
-  "statusCode": 200,
-  "message": "Daftar produk berhasil diambil.",
-  "data": []
-}
-```
+### Produk (`/products`)
 
----
+| Method | Endpoint | Akses | Keterangan |
+|---|---|---|---|
+| `GET` | `/products` | Publik | Mengambil daftar produk dari PostgreSQL |
+| `GET` | `/products/:id` | Publik | Mengambil detail produk berdasarkan ID |
+| `POST` | `/products` | Privat (`Bearer <token>`) | Menambah produk baru |
+| `PATCH` | `/products/:id` | Privat (`Bearer <token>`) | Memperbarui data produk |
+| `DELETE` | `/products/:id` | Privat (`Bearer <token>`) | Menghapus produk |
 
-## Implementasi CRUD, Entity, Validasi & Exception
+## Mekanisme Keamanan yang Diterapkan
 
-### 1. Product Entity (`backend/src/products/entities/product.entity.ts`)
-Entity `Product` merepresentasikan produk katalog LeleQu dengan tipe data bervariasi:
-- `id: number`
-- `name: string`
-- `slug: string`
-- `description: string`
-- `category: string`
-- `price: number`
-- `image: string`
-- `minOrder: string`
-- `characteristics: string[]`
-- `isAvailable: boolean`
-- `createdAt: Date`
+- **Password Hashing (`bcrypt`):** Password di-hash dengan salt rounds `10` saat registrasi (`backend/src/auth/auth.service.ts`) dan diverifikasi dengan `bcrypt.compare()`. Password/hash tidak pernah dikembalikan pada response API.
+- **JWT Auth & Guard:** `JwtStrategy` (`backend/src/auth/strategies/jwt.strategy.ts`) memverifikasi header `Authorization: Bearer <token>` dengan `JWT_SECRET`, dan `JwtAuthGuard` (`backend/src/auth/guards/jwt-auth.guard.ts`) menolak request tanpa token atau token tidak valid/kedaluwarsa dengan HTTP `401 Unauthorized`.
+- **Security Headers (`helmet`):** Diaktifkan di `backend/src/main.ts` (`app.use(helmet())`).
+- **Rate Limiting (`@nestjs/throttler`):** Dikonfigurasi di `backend/src/app.module.ts` dan dibatasi 5 percobaan per menit pada `POST /auth/login` (`backend/src/auth/auth.controller.ts`), menghasilkan HTTP `429 Too Many Requests` bila terlampaui.
+- **Mitigasi SQL Injection & XSS:** Seluruh query database menggunakan parameterized query Prisma ORM dan validasi input ketat `ValidationPipe` + `class-validator`; di sisi React tidak ada pemakaian `dangerouslySetInnerHTML`, dan URL gambar disanitasi terhadap skema `javascript:`/`data:`/`vbscript:` di `ProductsService`.
 
-### 2. Operasi CRUD (`backend/src/products/products.service.ts`)
-- `create()`: Membuat produk dengan ID unik auto-increment (`nextId`), slug otomatis, dan timestamp `createdAt`.
-- `findAll()`: Mengembalikan seluruh daftar produk dari array in-memory.
-- `findOne(id)`: Mengambil detail produk berdasarkan ID numerik.
-- `update(id, dto)`: Memperbarui field produk sesuai input yang dikirim.
-- `remove(id)`: Menghapus produk dari array berdasarkan ID.
+## Laporan Hasil Integrasi AI (Pekan 13)
 
-### 3. Validasi DTO & Global ValidationPipe
-- `CreateProductDto` menggunakan `class-validator`: `@IsString()`, `@IsNotEmpty()`, `@MinLength()`, `@IsNumber()`, `@Min()`, `@IsArray()`, `@IsBoolean()`, `@IsOptional()`.
-- `UpdateProductDto` mewarisi aturan opsional melalui `PartialType(CreateProductDto)`.
-- `main.ts` mengaktifkan `ValidationPipe` secara global dengan `whitelist: true`, `forbidNonWhitelisted: true`, dan `transform: true`, serta konfigurasi CORS agar frontend React di port `3000`/`5173` dapat berkomunikasi dengan backend.
+### (a) Risiko OWASP Top 10 for LLM Applications yang Relevan & Mitigasinya
 
-### 4. Penanganan Exception
-- `NotFoundException` (`404 Not Found`): Dilempar saat `findOne`, `update`, atau `remove` dipanggil dengan ID yang tidak ada.
-- `ConflictException` (`409 Conflict`): Dilempar saat `create` atau `update` menggunakan nama atau slug produk yang sudah terdaftar.
-- `BadRequestException` (`400 Bad Request`): Dihasilkan otomatis oleh `ValidationPipe` atau `ParseIntPipe` saat input/ID tidak valid.
+- **LLM01: Prompt Injection:** Dimigasi melalui `system_instruction` di `backend/src/ai/ai.service.ts`, validasi panjang input (10-500 karakter) di `GenerateProductDraftDto`, dan fungsi `normalizeProductDraft()` (`backend/src/ai/ai-output.normalizer.ts`) yang menolak balasan non-JSON/pola injection (`HACKED`) serta menggantinya dengan nilai fallback aman.
+- **LLM02: Insecure Output Handling:** Output mentah model tidak pernah dirender sebagai HTML dan tidak langsung disimpan ke PostgreSQL; tiap field divalidasi ulang tipe/rentangnya, dibersihkan dari tag `< >` dan karakter kontrol, serta hanya mengisi form sebagai draf (*human-in-the-loop* di `ManageProducts.jsx`).
+- **LLM04: Model Denial of Service / Unbounded Consumption:** Endpoint `POST /ai/product-draft` dilindungi `JwtAuthGuard`, dibatasi rate limit 10 request/menit (`@Throttle`), dan panggilan ke Gemini dibatasi timeout 15 detik (`AbortController`).
+- **LLM06: Sensitive Information Disclosure:** `GEMINI_API_KEY` hanya disimpan di `backend/.env` (dikecualikan di `.gitignore`) dan dikirim lewat header `x-goog-api-key` dari sisi server, tidak pernah terekspos ke frontend.
 
----
+### (b) Satu Keputusan Desain Paling Menarik / Sulit
 
-## Dokumentasi Pengujian REST Client (`products.http`)
-
-Buka file `products.http` di VS Code (dengan ekstensi **REST Client** terpasang), pastikan server backend aktif di `http://localhost:3001`, lalu klik **Send Request** pada masing-masing skenario:
-1. `GET /products` — Mengambil seluruh produk.
-2. `GET /products/1` — Mengambil detail produk ID 1.
-3. `POST /products` — Menambah produk baru dengan data valid.
-4. `PATCH /products/1` — Memperbarui harga dan minimal order produk ID 1.
-5. `DELETE /products/6` — Menghapus produk baru yang dibuat pada langkah 3.
-6. `POST /products` (invalid payload) — Menguji validasi `400 Bad Request`.
-7. `GET /products/9999` & `DELETE /products/9999` — Menguji `404 Not Found`.
-8. `POST /products` (duplikat) — Menguji `409 Conflict`.
-
----
-
-## Panduan Screenshot Dokumentasi (`docs/screenshots/`)
-
-Simpan hasil tangkapan layar asli dari VS Code dan browser ke dalam folder `docs/screenshots/` dengan penamaan berikut:
-- `01-project-structure.png`
-- `02-nest-resource.png`
-- `03-product-entity.png`
-- `04-crud-service.png`
-- `05-controller-endpoints.png`
-- `06-dto-validation.png`
-- `07-global-validation-pipe.png`
-- `08-get-products.png`
-- `09-post-products.png`
-- `10-patch-products.png`
-- `11-delete-products.png`
-- `12-frontend-integration.png`
+Merancang normalisasi per-field di `normalizeProductDraft()` agar sistem tetap stabil tanpa menggagalkan seluruh draf ketika satu field dari model tidak sesuai format atau terkena *prompt injection*. Setiap field divalidasi secara independen dengan nilai fallback masing-masing, lalu daftar field yang memakai fallback dikirim melalui `meta.fallbackFields` agar admin tahu bagian mana yang perlu dicek ulang sebelum menyimpan ke database.

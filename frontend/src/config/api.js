@@ -4,3 +4,5 @@ export const API_BASE_URL = (
 ).replace(/\/+$/, '');
 
 export const PRODUCTS_ENDPOINT = `${API_BASE_URL}/products`;
+export const AUTH_ENDPOINT = `${API_BASE_URL}/auth`;
+export const AI_PRODUCT_DRAFT_ENDPOINT = `${API_BASE_URL}/ai/product-draft`;

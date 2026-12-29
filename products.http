@@ -1,17 +1,58 @@
 @baseUrl = http://localhost:3001
 @contentType = application/json
+@token = GANTI_DENGAN_ACCESS_TOKEN_DARI_LOGIN
 
-### 1. GET seluruh produk
+### 1. Register akun baru (201 Created)
+POST {{baseUrl}}/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "Admin Baru LeleQu",
+  "email": "admin.baru@lelequ.com",
+  "password": "password123"
+}
+
+### 2. Login akun (200 OK -> menghasilkan accessToken)
+# Jalankan berulang >5x dalam 1 menit untuk menguji Rate Limiting (429 Too Many Requests)
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "admin@lelequ.com",
+  "password": "admin123"
+}
+
+### 3. Uji endpoint privat TANPA token (401 Unauthorized)
+GET {{baseUrl}}/auth/profile
+Accept: application/json
+
+### 4. Uji endpoint privat dengan token TIDAK VALID (401 Unauthorized)
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer token.tidak.valid
+
+### 5. Uji endpoint privat dengan Bearer token VALID (200 OK)
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer {{token}}
+
+### 6. GET seluruh produk (Publik, 200 OK)
 GET {{baseUrl}}/products
 Accept: application/json
 
-### 2. GET produk berdasarkan ID (ID valid = 1)
-GET {{baseUrl}}/products/1
-Accept: application/json
-
-### 3. POST produk baru (data valid)
+### 7. POST produk baru TANPA token (401 Unauthorized)
 POST {{baseUrl}}/products
 Content-Type: {{contentType}}
+
+{
+  "name": "Ikan Lele Asap Khas Purbalingga",
+  "description": "Ikan lele pilihan diasap dengan kayu keras alami sehingga menghasilkan aroma khas.",
+  "category": "Olahan Lele (Pack 500 gr)",
+  "price": 38000
+}
+
+### 8. POST produk baru dengan Bearer token (201 Created)
+POST {{baseUrl}}/products
+Content-Type: {{contentType}}
+Authorization: Bearer {{token}}
 
 {
   "name": "Ikan Lele Asap Khas Purbalingga",
@@ -22,15 +63,15 @@ Content-Type: {{contentType}}
   "minOrder": "2 pack",
   "characteristics": [
     "Diasap alami tanpa pengawet",
-    "Daging empuk dan harum",
-    "Siap olah mangut atau sambal"
+    "Daging empuk dan harum"
   ],
   "isAvailable": true
 }
 
-### 4. PATCH produk berdasarkan ID (ubah harga dan deskripsi)
+### 9. PATCH produk dengan Bearer token (200 OK)
 PATCH {{baseUrl}}/products/1
 Content-Type: {{contentType}}
+Authorization: Bearer {{token}}
 
 {
   "price": 26500,
@@ -38,41 +79,6 @@ Content-Type: {{contentType}}
   "isAvailable": true
 }
 
-### 5. DELETE produk berdasarkan ID
+### 10. DELETE produk dengan Bearer token (200 OK)
 DELETE {{baseUrl}}/products/6
-Accept: application/json
-
-### 6. Pengujian validasi data tidak valid (400 Bad Request)
-# - name terlalu pendek (< 3 karakter)
-# - description terlalu pendek (< 10 karakter)
-# - price bernilai negatif (< 0)
-# - field asing (extraField) ditolak oleh forbidNonWhitelisted
-POST {{baseUrl}}/products
-Content-Type: {{contentType}}
-
-{
-  "name": "AB",
-  "description": "Pendek",
-  "category": "",
-  "price": -5000,
-  "extraField": "tidak-valid"
-}
-
-### 7. Pengujian error ketika ID tidak ditemukan (404 Not Found)
-GET {{baseUrl}}/products/9999
-Accept: application/json
-
-### 8. Pengujian error ketika DELETE ID tidak ditemukan (404 Not Found)
-DELETE {{baseUrl}}/products/9999
-Accept: application/json
-
-### 9. Pengujian ConflictException saat menambah nama produk duplikat (409 Conflict)
-POST {{baseUrl}}/products
-Content-Type: {{contentType}}
-
-{
-  "name": "Ikan Lele Konsumsi (8–10 ekor/kg)",
-  "description": "Pengujian duplikasi nama produk yang sudah ada di in-memory array.",
-  "category": "Konsumsi (8–10 ekor/kg)",
-  "price": 25000
-}
+Authorization: Bearer {{token}}

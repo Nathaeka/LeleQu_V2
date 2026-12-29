@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useApp } from '../../context/AppContext.jsx';
 import { ConfirmationModal } from '../../components/common/ConfirmationModal.jsx';
+import { aiApi } from '../../services/aiApi.js';
 import {
   Plus,
   Search,
@@ -11,6 +12,7 @@ import {
   Filter,
   RefreshCw,
   AlertCircle,
+  Sparkles,
 } from 'lucide-react';
 
 export const ManageProducts = () => {
@@ -32,6 +34,12 @@ export const ManageProducts = () => {
   const [editingProduct, setEditingProduct] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // AI Draft states (human-in-the-loop)
+  const [aiPrompt, setAiPrompt] = useState('');
+  const [isGeneratingAi, setIsGeneratingAi] = useState(false);
+  const [aiError, setAiError] = useState('');
+  const [aiDraftNotice, setAiDraftNotice] = useState('');
 
   // Form fields
   const [formData, setFormData] = useState({
@@ -67,6 +75,9 @@ export const ManageProducts = () => {
 
   const handleOpenAdd = () => {
     setEditingProduct(null);
+    setAiPrompt('');
+    setAiError('');
+    setAiDraftNotice('');
     setFormData({
       name: '',
       slug: '',
@@ -83,6 +94,9 @@ export const ManageProducts = () => {
 
   const handleOpenEdit = (prod) => {
     setEditingProduct(prod);
+    setAiPrompt('');
+    setAiError('');
+    setAiDraftNotice('');
     setFormData({
       name: prod.name,
       slug: prod.slug,
@@ -95,6 +109,49 @@ export const ManageProducts = () => {
       characteristics: prod.characteristics ? prod.characteristics.join(', ') : '',
     });
     setIsFormOpen(true);
+  };
+
+  const handleGenerateAiDraft = async () => {
+    setAiError('');
+    setAiDraftNotice('');
+    const trimmed = aiPrompt.trim();
+    if (trimmed.length < 10) {
+      setAiError('Masukkan catatan produk minimal 10 karakter sebelum membuat draf AI.');
+      return;
+    }
+
+    setIsGeneratingAi(true);
+    try {
+      const { draft, meta } = await aiApi.generateProductDraft(trimmed);
+      if (draft) {
+        // Human-in-the-loop: hanya mengisi form sebagai draf, belum disimpan ke DB
+        setFormData((prev) => ({
+          ...prev,
+          name: draft.name,
+          slug: '',
+          grade: draft.category,
+          price_per_kg: Number(draft.price),
+          min_order: draft.minOrder,
+          description: draft.description,
+          characteristics: Array.isArray(draft.characteristics)
+            ? draft.characteristics.join(', ')
+            : prev.characteristics,
+        }));
+        const fallbackInfo =
+          meta?.fallbackFields?.length > 0
+            ? ` (Nilai fallback diterapkan pada: ${meta.fallbackFields.join(', ')}).`
+            : '';
+        setAiDraftNotice(
+          `Draf diisi oleh AI. Periksa seluruh kolom lalu klik "${
+            editingProduct ? 'Simpan Perubahan' : 'Tambahkan Produk'
+          }" untuk menyimpan ke database.${fallbackInfo}`
+        );
+      }
+    } catch (err) {
+      setAiError(err.message || 'Gagal membuat draf produk dengan AI.');
+    } finally {
+      setIsGeneratingAi(false);
+    }
   };
 
   const handleSubmitForm = async (e) => {
@@ -205,7 +262,7 @@ export const ManageProducts = () => {
         </div>
       ) : (
         <div className="bg-[#E8F3E9]/70 border border-[#78B98B]/40 rounded-2xl px-4 py-3 text-xs text-[#123F2E]">
-          Data produk dikelola melalui API NestJS (penyimpanan array di memori). Perubahan akan kembali ke data awal apabila server backend direstart.
+          Data produk dikelola melalui API NestJS + PostgreSQL (Prisma) dan operasi ubah/hapus dilindungi autentikasi JWT.
         </div>
       )}
 
@@ -306,6 +363,51 @@ export const ManageProducts = () => {
             </div>
 
             <form onSubmit={handleSubmitForm} className="space-y-4 pt-4">
+              {/* AI Product Draft Assistant (Human-in-the-Loop) */}
+              <div className="p-4 rounded-2xl bg-[#F8FAF6] border border-[#78B98B]/40 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#123F2E]">
+                    <Sparkles className="w-3.5 h-3.5 text-[#1B6044]" />
+                    <span>Bantuan Draf AI (Gemini)</span>
+                  </div>
+                  <span className="text-[10px] font-semibold text-[#6B786F]">
+                    Draf saja (tidak simpan otomatis)
+                  </span>
+                </div>
+                <textarea
+                  rows={2}
+                  placeholder="Contoh: Lele asap khas Purbalingga 500gr harga 38000 minimal pesan 2 pack, tanpa pengawet, cocok untuk mangut..."
+                  value={aiPrompt}
+                  onChange={(e) => setAiPrompt(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-white text-xs text-[#202923] focus:border-[#1B6044] focus:outline-none"
+                />
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] text-[#6B786F]">
+                    Minimal 10 karakter. Hasil AI akan mengisi kolom form di bawah.
+                  </span>
+                  <button
+                    type="button"
+                    disabled={isGeneratingAi}
+                    onClick={handleGenerateAiDraft}
+                    className="px-3.5 py-1.5 rounded-lg bg-[#123F2E] hover:bg-[#1B6044] disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>{isGeneratingAi ? 'Membuat Draf...' : 'Buat Draf dengan AI'}</span>
+                  </button>
+                </div>
+                {aiError && (
+                  <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-[11px] text-red-700 flex items-start gap-2">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                    <span>{aiError}</span>
+                  </div>
+                )}
+                {aiDraftNotice && (
+                  <div className="p-2.5 rounded-xl bg-[#E8F3E9] border border-[#78B98B]/50 text-[11px] text-[#123F2E]">
+                    {aiDraftNotice}
+                  </div>
+                )}
+              </div>
+
               <div>
                 <label className="block text-xs font-medium text-[#6B786F] mb-1">
                   Nama Produk *
