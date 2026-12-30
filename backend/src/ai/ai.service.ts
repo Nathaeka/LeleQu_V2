@@ -96,7 +96,7 @@ export class AiService {
       'https://generativelanguage.googleapis.com/v1beta/interactions';
 
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    const timeout = setTimeout(() => controller.abort(), 45000);
 
     try {
       const response = await fetch(endpoint, {
@@ -143,7 +143,7 @@ export class AiService {
       }
       if (error instanceof Error && error.name === 'AbortError') {
         throw new BadGatewayException(
-          'Permintaan ke layanan Gemini AI melebihi batas waktu (timeout 15 detik).',
+          'Permintaan ke layanan Gemini AI melebihi batas waktu (timeout 45 detik).',
         );
       }
       throw new BadGatewayException(
