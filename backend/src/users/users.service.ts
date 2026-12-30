@@ -1,7 +1,6 @@
-import { Injectable } from '@nestjs/common';
+﻿import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 
-// Assisted-by: Antigravity:Gemini 4 Neon (2026-12-15)
 @Injectable()
 export class UsersService {
   constructor(private readonly prisma: PrismaService) {}

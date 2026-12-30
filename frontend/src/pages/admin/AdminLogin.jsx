@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext.jsx';
 import { Waves, Lock, Mail, ArrowLeft, ShieldCheck, User, AlertCircle } from 'lucide-react';
 
-// Assisted-by: Antigravity:Gemini 4 Neon (2026-12-15)
 export const AdminLogin = () => {
   const [mode, setMode] = useState('login');
   const [name, setName] = useState('');
@@ -185,7 +184,7 @@ export const AdminLogin = () => {
                   minLength={mode === 'register' ? 6 : 1}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder={mode === 'register' ? 'Minimal 6 karakter' : '••••••••'}
+                  placeholder={mode === 'register' ? 'Minimal 6 karakter' : 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢'}
                   className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-neutral-300 text-xs sm:text-sm text-[#202923] focus:border-[#1B6044] focus:outline-none"
                 />
               </div>

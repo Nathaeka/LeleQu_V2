@@ -1,6 +1,5 @@
-import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
+﻿import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
 
-// Assisted-by: Antigravity:Gemini 4 Neon (2026-12-15)
 export class RegisterDto {
   @IsString({ message: 'Nama lengkap harus berupa teks.' })
   @IsNotEmpty({ message: 'Nama lengkap wajib diisi.' })

@@ -1,4 +1,4 @@
-import {
+﻿import {
   Body,
   Controller,
   HttpCode,
@@ -11,7 +11,6 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AiService } from './ai.service';
 import { GenerateProductDraftDto } from './dto/generate-product-draft.dto';
 
-// Assisted-by: Antigravity:Gemini 4 Neon (2026-12-29)
 @Controller('ai')
 export class AiController {
   constructor(private readonly aiService: AiService) {}

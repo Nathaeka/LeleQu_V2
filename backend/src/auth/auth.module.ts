@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+﻿import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import { UsersModule } from '../users/users.module';
@@ -8,7 +8,6 @@ import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { getJwtExpiresIn, getJwtSecret } from './jwt.config';
 import { JwtStrategy } from './strategies/jwt.strategy';
 
-// Assisted-by: Antigravity:Gemini 4 Neon (2026-12-15)
 @Module({
   imports: [
     UsersModule,

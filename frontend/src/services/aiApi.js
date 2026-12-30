@@ -1,7 +1,6 @@
-import { AI_PRODUCT_DRAFT_ENDPOINT } from '../config/api.js';
+﻿import { AI_PRODUCT_DRAFT_ENDPOINT } from '../config/api.js';
 import { getAccessToken } from './authApi.js';
 
-// Assisted-by: Antigravity:Gemini 4 Neon (2026-12-29)
 export const aiApi = {
   async generateProductDraft(prompt) {
     const token = getAccessToken();

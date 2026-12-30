@@ -1,5 +1,4 @@
-// Assisted-by: Antigravity:gemini-4-hydrogen (2026-12-13)
-import React from 'react';
+﻿import React from 'react';
 import { motion } from 'motion/react';
 
 const DIRECTION_OFFSETS = {
