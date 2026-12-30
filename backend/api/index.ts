@@ -1,4 +1,4 @@
-import 'dotenv/config';
+﻿import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
 import { ExpressAdapter } from '@nestjs/platform-express';
 import express, { Express, Request, Response } from 'express';
@@ -7,7 +7,6 @@ import { configureApp } from '../src/app.setup';
 
 let cachedServer: Express | null = null;
 
-// Assisted-by: Antigravity:Gemini 4 Neon (2026-12-30)
 async function bootstrapServer(): Promise<Express> {
   if (cachedServer) {
     return cachedServer;

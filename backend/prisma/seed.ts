@@ -1,16 +1,15 @@
-import { PrismaClient } from '@prisma/client';
+﻿import { PrismaClient } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 
-// Assisted-by: Antigravity:Gemini 4 Hydrogen (2026-12-08)
 const prisma = new PrismaClient();
 
 const initialProducts = [
   {
-    name: 'Ikan Lele Konsumsi (8–10 ekor/kg)',
+    name: 'Ikan Lele Konsumsi (8â€“10 ekor/kg)',
     slug: 'ikan-lele-konsumsi-8-10',
     description:
-      'Ikan lele segar pilihan dengan rasio 8–10 ekor per kilogram. Dipanen langsung dari kolam pengelolaan bersih dan sehat. Daging tebal, gurih, padat, dan bebas bau lumpur karena telah melalui proses pembersihan dan karantina air mengalir sebelum ditimbang.',
-    category: 'Konsumsi (8–10 ekor/kg)',
+      'Ikan lele segar pilihan dengan rasio 8â€“10 ekor per kilogram. Dipanen langsung dari kolam pengelolaan bersih dan sehat. Daging tebal, gurih, padat, dan bebas bau lumpur karena telah melalui proses pembersihan dan karantina air mengalir sebelum ditimbang.',
+    category: 'Konsumsi (8â€“10 ekor/kg)',
     price: 25000,
     image: '/assets/foto/Ikan_lele_segar_5b6a360e.jpg',
     minOrder: '3 kg',
@@ -24,11 +23,11 @@ const initialProducts = [
     createdAt: new Date('2026-10-20T08:00:00Z'),
   },
   {
-    name: 'Ikan Lele Super / Besar (6–8 ekor/kg)',
+    name: 'Ikan Lele Super / Besar (6â€“8 ekor/kg)',
     slug: 'ikan-lele-super-besar-6-8',
     description:
-      'Ikan lele ukuran jumbo dengan bobot 6–8 ekor per kilogram. Rendemen daging sangat tebal, cocok untuk olahan lele bakar madu, lele asap, mangut lele, atau di-fillet tanpa duri untuk masakan keluarga.',
-    category: 'Super / Besar (6–8 ekor/kg)',
+      'Ikan lele ukuran jumbo dengan bobot 6â€“8 ekor per kilogram. Rendemen daging sangat tebal, cocok untuk olahan lele bakar madu, lele asap, mangut lele, atau di-fillet tanpa duri untuk masakan keluarga.',
+    category: 'Super / Besar (6â€“8 ekor/kg)',
     price: 24000,
     image: '/assets/foto/Ikan_lele_segar_5b6a360e.jpg',
     minOrder: '3 kg',
@@ -107,7 +106,6 @@ async function main() {
   }
   console.log(`Seeded ${initialProducts.length} products.`);
 
-  // Assisted-by: Antigravity:Gemini 4 Neon (2026-12-15)
   const adminPasswordHash = await bcrypt.hash('admin123', 10);
   await prisma.user.upsert({
     where: { email: 'admin@lelequ.com' },

@@ -1,4 +1,4 @@
-import {
+﻿import {
   BadGatewayException,
   Injectable,
   ServiceUnavailableException,
@@ -44,7 +44,6 @@ interface GeminiInteractionResponse {
   };
 }
 
-// Assisted-by: Antigravity:Gemini 4 Helium (2026-12-30)
 function extractInteractionText(body: GeminiInteractionResponse | null): string {
   if (!body) {
     return '';
@@ -80,7 +79,6 @@ function extractInteractionText(body: GeminiInteractionResponse | null): string 
     .trim();
 }
 
-// Assisted-by: Antigravity:Gemini 4 Neon (2026-12-29)
 @Injectable()
 export class AiService {
   async generateProductDraft(prompt: string): Promise<NormalizeResult> {

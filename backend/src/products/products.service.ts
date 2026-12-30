@@ -1,4 +1,4 @@
-import {
+﻿import {
   BadRequestException,
   ConflictException,
   Injectable,
@@ -9,7 +9,6 @@ import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { Product } from './entities/product.entity';
 
-// Assisted-by: Antigravity:Gemini 4 Hydrogen (2026-12-08)
 @Injectable()
 export class ProductsService {
   constructor(private readonly prisma: PrismaService) {}

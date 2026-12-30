@@ -1,4 +1,4 @@
-export interface NormalizedProductDraft {
+﻿export interface NormalizedProductDraft {
   name: string;
   category: string;
   price: number;
@@ -17,7 +17,7 @@ export interface NormalizeResult {
 
 const DEFAULT_DRAFT: NormalizedProductDraft = {
   name: 'Produk Ikan Lele LeleQu',
-  category: 'Konsumsi (8–10 ekor/kg)',
+  category: 'Konsumsi (8â€“10 ekor/kg)',
   price: 25000,
   minOrder: '3 kg',
   description:
@@ -62,7 +62,6 @@ function extractJsonObject(rawText: string): Record<string, unknown> | null {
   }
 }
 
-// Assisted-by: Antigravity:Gemini 4 Neon (2026-12-29)
 export function normalizeProductDraft(rawText: string): NormalizeResult {
   const fallbackFields: string[] = [];
   const parsed = extractJsonObject(rawText) ?? {};

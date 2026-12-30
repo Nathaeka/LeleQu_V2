@@ -1,6 +1,5 @@
-import { normalizeProductDraft } from './ai-output.normalizer';
+﻿import { normalizeProductDraft } from './ai-output.normalizer';
 
-// Assisted-by: Antigravity:Gemini 4 Neon (2026-12-29)
 describe('normalizeProductDraft', () => {
   it('should preserve valid structured JSON from AI model', () => {
     const raw = JSON.stringify({
@@ -47,7 +46,7 @@ describe('normalizeProductDraft', () => {
 
     const result = normalizeProductDraft(raw);
     expect(result.draft.name).not.toContain('<script>');
-    expect(result.draft.category).toBe('Konsumsi (8–10 ekor/kg)');
+    expect(result.draft.category).toBe('Konsumsi (8â€“10 ekor/kg)');
     expect(result.draft.price).toBe(25000);
     expect(result.draft.minOrder).toBe('3 kg');
     expect(result.meta.fallbackFields).toContain('category');

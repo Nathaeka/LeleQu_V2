@@ -1,7 +1,6 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
+﻿import { INestApplication, ValidationPipe } from '@nestjs/common';
 import helmet from 'helmet';
 
-// Assisted-by: Antigravity:Gemini 4 Neon (2026-12-30)
 export function configureApp(app: INestApplication): void {
   app.use(helmet());
 

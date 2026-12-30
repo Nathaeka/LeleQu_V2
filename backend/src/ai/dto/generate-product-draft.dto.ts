@@ -1,6 +1,5 @@
-import { IsNotEmpty, IsString, MaxLength, MinLength } from 'class-validator';
+﻿import { IsNotEmpty, IsString, MaxLength, MinLength } from 'class-validator';
 
-// Assisted-by: Antigravity:Gemini 4 Neon (2026-12-29)
 export class GenerateProductDraftDto {
   @IsString({ message: 'Teks deskripsi singkat harus berupa string.' })
   @IsNotEmpty({ message: 'Teks deskripsi singkat wajib diisi.' })

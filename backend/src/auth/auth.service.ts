@@ -1,4 +1,4 @@
-import {
+﻿import {
   ConflictException,
   Injectable,
   UnauthorizedException,
@@ -11,7 +11,6 @@ import { RegisterDto } from './dto/register.dto';
 
 const BCRYPT_SALT_ROUNDS = 10;
 
-// Assisted-by: Antigravity:Gemini 4 Neon (2026-12-15)
 @Injectable()
 export class AuthService {
   constructor(

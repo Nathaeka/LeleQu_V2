@@ -1,18 +1,17 @@
-import { ConflictException, NotFoundException } from '@nestjs/common';
+﻿import { ConflictException, NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { PrismaService } from '../prisma/prisma.service';
 import { ProductsService } from './products.service';
 
-// Assisted-by: Antigravity:Gemini 4 Hydrogen (2026-12-08)
 describe('ProductsService', () => {
   let service: ProductsService;
 
   const mockProduct = {
     id: 1,
-    name: 'Ikan Lele Konsumsi (8–10 ekor/kg)',
+    name: 'Ikan Lele Konsumsi (8â€“10 ekor/kg)',
     slug: 'ikan-lele-konsumsi-8-10',
     description: 'Ikan lele segar pilihan.',
-    category: 'Konsumsi (8–10 ekor/kg)',
+    category: 'Konsumsi (8â€“10 ekor/kg)',
     price: 25000,
     image: '/assets/foto/Ikan_lele_segar_5b6a360e.jpg',
     minOrder: '3 kg',
@@ -88,7 +87,7 @@ describe('ProductsService', () => {
     mockPrisma.product.findFirst.mockResolvedValue(mockProduct);
     await expect(
       service.create({
-        name: 'Ikan Lele Konsumsi (8–10 ekor/kg)',
+        name: 'Ikan Lele Konsumsi (8â€“10 ekor/kg)',
         description: 'Produk duplikat untuk pengujian conflict exception.',
         category: 'Konsumsi',
         price: 25000,

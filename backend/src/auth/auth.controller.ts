@@ -1,4 +1,4 @@
-import {
+﻿import {
   Body,
   Controller,
   Get,
@@ -14,7 +14,6 @@ import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
-// Assisted-by: Antigravity:Gemini 4 Neon (2026-12-15)
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
